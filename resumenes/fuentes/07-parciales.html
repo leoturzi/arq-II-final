@@ -1,0 +1,1640 @@
+<style>details.sol{margin:.8rem 0}details.sol>summary{display:inline-block;list-style:none;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:.35rem .9rem;font-size:.9rem}details.sol>summary::-webkit-details-marker{display:none}details.sol>summary:hover{border-color:var(--accent);color:var(--accent)}details.sol .ocultar,details.sol[open] .mostrar{display:none}details.sol[open] .ocultar{display:inline}details.sol>div{border-left:3px solid var(--accent);padding-left:.8rem;margin-top:.6rem}details.sol td,details.sol th{text-align:center}@media (max-width:500px){details.sol pre code{font-size:.7rem}details.sol td,details.sol th{padding-left:.3rem;padding-right:.3rem}}</style>
+<section class="unidad" data-corto="Parciales">
+<h2>Parciales</h2>
+<section class="clase">
+<h3>1er Parcial</h3>
+<article class="tema">
+<h4>Ejemplo-I</h4>
+<p>10/10/2023</p>
+<h5>Ejercicio 1 (equivale al 35 % de los contenidos a aprobar)</h5>
+<p>Dado el siguiente circuito:</p>
+<ol type="a"><li>Encontrar su tabla de verdad</li></ol>
+<p>Dada la tabla de verdad calculada:</p>
+<ol type="a" start="2"><li>encontrar el circuito que la implementa, mediante el procedimiento que hemos aprendido.</li></ol>
+<p>Escribir las ecuaciones del circuito inicial y del circuito calculado.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 430 210" role="img" aria-label="Circuito: A y B entran a una AND; B y C a una XOR; las dos salidas entran a una OR que da Z" style="display:block;margin:0 auto;width:100%;min-width:280px;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito: A y B entran a una AND; B y C a una XOR; las dos salidas entran a una OR que da Z</title><text x="30" y="35" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><text x="30" y="110" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><text x="30" y="185" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><text x="400" y="98" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text><path d="M160,20 h35 a25,25 0 0 1 0,50 h-35 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M160,140 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M151,140 q18,25 0,50" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M300,80 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,30 H160" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,105 H100 M100,60 V150 M100,60 H160 M100,150 H158.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,180 H158.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M220,45 H265 V90 H307.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M220,165 H265 V120 H307.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M360,105 H415" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="100" cy="105" r="3.5" style="fill:currentColor"/></svg></div></figure>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>a. Tabla de verdad</b> (X es la salida de la compuerta de arriba; Y, la de abajo)</p>
+<div class="tw" style="max-width:380px"><table>
+<tr><th>A</th><th>B</th><th>C</th><th>X</th><th>Y</th><th>Z</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+</table></div>
+<p><b>b. Circuito calculado</b>: una AND por cada fila con Z = 1 (con inversor donde la variable vale 0) y una OR que las reúne.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 370 328" role="img" aria-label="Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas" style="display:block;margin:0 auto;width:100%;min-width:300px;max-width:407px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas</title><text x="34" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><path d="M34,32 V302" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="58" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><path d="M58,32 V302" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="82" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><path d="M82,32 V302" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M140,61 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,68 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="68" r="3" style="fill:currentColor"/><circle cx="135.5" cy="68" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,80 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="80" r="3" style="fill:currentColor"/><circle cx="135.5" cy="80" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,92 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="92" r="3" style="fill:currentColor"/><path d="M181,80 H236.0 V144.0 H263.6" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,113 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,120 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="120" r="3" style="fill:currentColor"/><circle cx="135.5" cy="120" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,132 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="132" r="3" style="fill:currentColor"/><path d="M82,144 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="144" r="3" style="fill:currentColor"/><circle cx="135.5" cy="144" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,132 H223.0 V164.0 H266.9" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,165 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,172 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="172" r="3" style="fill:currentColor"/><path d="M58,184 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="184" r="3" style="fill:currentColor"/><circle cx="135.5" cy="184" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,196 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="196" r="3" style="fill:currentColor"/><path d="M181,184 H210.0 V184.0 H268.0" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,217 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,224 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="224" r="3" style="fill:currentColor"/><path d="M58,236 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="236" r="3" style="fill:currentColor"/><path d="M82,248 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="248" r="3" style="fill:currentColor"/><circle cx="135.5" cy="248" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,236 H223.0 V204.0 H266.9" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,269 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,276 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="276" r="3" style="fill:currentColor"/><path d="M58,288 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="288" r="3" style="fill:currentColor"/><path d="M82,300 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="300" r="3" style="fill:currentColor"/><path d="M181,288 H236.0 V224.0 H263.6" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M260,130.0 Q296,130.0 322,184.0 Q296,238.0 260,238.0 Q276,184.0 260,130.0 Z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M322,184.0 H356" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="350" y="176.0" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text></svg></div></figure>
+<p><b>Ecuaciones</b></p>
+<ul>
+<li>Circuito inicial: X = A · B; Y = B ⊕ C; Z = X + Y. Es decir, <b>Z = (A · B) + (B ⊕ C)</b>.</li>
+<li>Circuito calculado: <b>Z = (<span style="text-decoration:overline">A</span> · <span style="text-decoration:overline">B</span> · C) + (<span style="text-decoration:overline">A</span> · B · <span style="text-decoration:overline">C</span>) + (A · <span style="text-decoration:overline">B</span> · C) + (A · B · <span style="text-decoration:overline">C</span>) + (A · B · C)</b></li>
+</ul>
+</div></details>
+<h5>Ejercicio 2 (equivale al 65 % de los contenidos a aprobar)</h5>
+<p>Dado el Modelo de Procesador, pedir y ejecutar la instrucción <code>SUB A,[1010]</code> ubicada en la posición de memoria 0011. El dato a restar es 1011. Valor inicial A: 1101 Valor inicial B: 1000 Seguir estrictamente el checklist.</p>
+<p class="fuente">Fuente: «Arquitectura de Computadoras II - Examen Parcial 1 (Tema 4)» (carpeta finales/). Esquema del modelo: <a href="modelo-procesador/modelo-procesador.html">modelo de procesador</a>.</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-II</h4>
+<p>4/10/2024</p>
+<h5>Ejercicio 1 (equivale al 35 % de los contenidos a aprobar)</h5>
+<p>Dado el siguiente circuito:</p>
+<ol type="a"><li>Encontrar su tabla de verdad</li></ol>
+<p>Dada la tabla de verdad calculada:</p>
+<ol type="a" start="2"><li>encontrar el circuito que la implementa, mediante el procedimiento que hemos aprendido.</li></ol>
+<p>Escribir las ecuaciones del circuito inicial y del circuito calculado.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 430 210" role="img" aria-label="Circuito: A y B entran a una OR; B y C a una XOR; las dos salidas entran a una AND que da Z" style="display:block;margin:0 auto;width:100%;min-width:280px;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito: A y B entran a una OR; B y C a una XOR; las dos salidas entran a una AND que da Z</title><text x="30" y="35" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><text x="30" y="110" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><text x="30" y="185" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><text x="400" y="98" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text><path d="M160,20 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M160,140 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M151,140 q18,25 0,50" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M300,80 h35 a25,25 0 0 1 0,50 h-35 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,30 H167.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,105 H100 M100,60 V150 M100,60 H167.5 M100,150 H158.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,180 H158.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M220,45 H265 V90 H300" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M220,165 H265 V120 H300" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M360,105 H415" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="100" cy="105" r="3.5" style="fill:currentColor"/></svg></div></figure>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>a. Tabla de verdad</b> (X es la salida de la compuerta de arriba; Y, la de abajo)</p>
+<div class="tw" style="max-width:380px"><table>
+<tr><th>A</th><th>B</th><th>C</th><th>X</th><th>Y</th><th>Z</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td><b>0</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td><b>0</b></td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td><b>0</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td><b>0</b></td></tr>
+</table></div>
+<p><b>b. Circuito calculado</b>: una AND por cada fila con Z = 1 (con inversor donde la variable vale 0) y una OR que las reúne.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 357 224" role="img" aria-label="Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas" style="display:block;margin:0 auto;width:100%;min-width:300px;max-width:392px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas</title><text x="34" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><path d="M34,32 V198" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="58" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><path d="M58,32 V198" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="82" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><path d="M82,32 V198" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M140,61 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,68 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="68" r="3" style="fill:currentColor"/><circle cx="135.5" cy="68" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,80 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="80" r="3" style="fill:currentColor"/><path d="M82,92 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="92" r="3" style="fill:currentColor"/><circle cx="135.5" cy="92" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,80 H223.0 V112.0 H252.2" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,113 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,120 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="120" r="3" style="fill:currentColor"/><path d="M58,132 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="132" r="3" style="fill:currentColor"/><circle cx="135.5" cy="132" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,144 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="144" r="3" style="fill:currentColor"/><path d="M181,132 H210.0 V132.0 H255.0" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,165 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,172 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="172" r="3" style="fill:currentColor"/><path d="M58,184 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="184" r="3" style="fill:currentColor"/><path d="M82,196 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="196" r="3" style="fill:currentColor"/><circle cx="135.5" cy="196" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,184 H223.0 V152.0 H252.2" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M247,98.0 Q283,98.0 309,132.0 Q283,166.0 247,166.0 Q263,132.0 247,98.0 Z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M309,132.0 H343" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="337" y="124.0" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text></svg></div></figure>
+<p><b>Ecuaciones</b></p>
+<ul>
+<li>Circuito inicial: X = A + B; Y = B ⊕ C; Z = X · Y. Es decir, <b>Z = (A + B) · (B ⊕ C)</b>.</li>
+<li>Circuito calculado: <b>Z = (<span style="text-decoration:overline">A</span> · B · <span style="text-decoration:overline">C</span>) + (A · <span style="text-decoration:overline">B</span> · C) + (A · B · <span style="text-decoration:overline">C</span>)</b></li>
+</ul>
+</div></details>
+<h5>Ejercicio 2 (equivale al 65 % de los contenidos a aprobar)</h5>
+<p>Dado el Modelo de Procesador, pedir y ejecutar la instrucción <code>SUB A,[1101]</code> ubicada en la posición de memoria 0101. El dato a restar es 1001. Valor inicial A: 1000 Valor inicial B: 1010 Seguir estrictamente el checklist.</p>
+<p class="fuente">Fuente: «Examen Parcial 1 Arquitectura de Computadoras II - UAI» (carpeta finales/). Esquema del modelo: <a href="modelo-procesador/modelo-procesador.html">modelo de procesador</a>.</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-III</h4>
+<p><span class="tag">T01</span> 30/09/2025</p>
+<h5>Ejercicio 1 (equivale al 30 % de los contenidos a aprobar)</h5>
+<p>Dado el siguiente circuito:</p>
+<ol type="a"><li>Encontrar su tabla de verdad</li></ol>
+<p>Dada la tabla de verdad calculada:</p>
+<ol type="a" start="2"><li>encontrar el circuito que la implementa, mediante el procedimiento que hemos aprendido.</li></ol>
+<p>Escribir las ecuaciones del circuito inicial y del circuito calculado.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 430 210" role="img" aria-label="Circuito: A y B entran a una NAND; B y C a una XOR; las dos salidas entran a una OR que da Z" style="display:block;margin:0 auto;width:100%;min-width:280px;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito: A y B entran a una NAND; B y C a una XOR; las dos salidas entran a una OR que da Z</title><text x="30" y="35" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><text x="30" y="110" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><text x="30" y="185" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><text x="400" y="98" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text><path d="M160,20 h35 a25,25 0 0 1 0,50 h-35 z" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="225" cy="45" r="5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M160,140 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M151,140 q18,25 0,50" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M300,80 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,30 H160" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,105 H100 M100,60 V150 M100,60 H160 M100,150 H158.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,180 H158.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M230,45 H265 V90 H307.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M220,165 H265 V120 H307.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M360,105 H415" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="100" cy="105" r="3.5" style="fill:currentColor"/></svg></div></figure>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>a. Tabla de verdad</b> (X es la salida de la compuerta de arriba; Y, la de abajo)</p>
+<div class="tw" style="max-width:380px"><table>
+<tr><th>A</th><th>B</th><th>C</th><th>X</th><th>Y</th><th>Z</th></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+</table></div>
+<p><b>b. Circuito calculado</b>: una AND por cada fila con Z = 1 (con inversor donde la variable vale 0) y una OR que las reúne.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 383 432" role="img" aria-label="Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas" style="display:block;margin:0 auto;width:100%;min-width:300px;max-width:421px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas</title><text x="34" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><path d="M34,32 V406" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="58" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><path d="M58,32 V406" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="82" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><path d="M82,32 V406" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M140,61 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,68 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="68" r="3" style="fill:currentColor"/><circle cx="135.5" cy="68" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,80 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="80" r="3" style="fill:currentColor"/><circle cx="135.5" cy="80" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,92 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="92" r="3" style="fill:currentColor"/><circle cx="135.5" cy="92" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,80 H249.0 V191.0 H275.9" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,113 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,120 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="120" r="3" style="fill:currentColor"/><circle cx="135.5" cy="120" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,132 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="132" r="3" style="fill:currentColor"/><circle cx="135.5" cy="132" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,144 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="144" r="3" style="fill:currentColor"/><path d="M181,132 H236.0 V206.0 H278.7" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,165 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,172 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="172" r="3" style="fill:currentColor"/><circle cx="135.5" cy="172" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,184 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="184" r="3" style="fill:currentColor"/><path d="M82,196 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="196" r="3" style="fill:currentColor"/><circle cx="135.5" cy="196" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,184 H223.0 V221.0 H280.4" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,217 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,224 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="224" r="3" style="fill:currentColor"/><circle cx="135.5" cy="224" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,236 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="236" r="3" style="fill:currentColor"/><path d="M82,248 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="248" r="3" style="fill:currentColor"/><path d="M181,236 H210.0 V236.0 H281.0" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,269 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,276 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="276" r="3" style="fill:currentColor"/><path d="M58,288 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="288" r="3" style="fill:currentColor"/><circle cx="135.5" cy="288" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,300 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="300" r="3" style="fill:currentColor"/><circle cx="135.5" cy="300" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,288 H223.0 V251.0 H280.4" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,321 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,328 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="328" r="3" style="fill:currentColor"/><path d="M58,340 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="340" r="3" style="fill:currentColor"/><circle cx="135.5" cy="340" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,352 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="352" r="3" style="fill:currentColor"/><path d="M181,340 H236.0 V266.0 H278.7" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,373 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,380 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="380" r="3" style="fill:currentColor"/><path d="M58,392 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="392" r="3" style="fill:currentColor"/><path d="M82,404 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="404" r="3" style="fill:currentColor"/><circle cx="135.5" cy="404" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,392 H249.0 V281.0 H275.9" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M273,179.5 Q309,179.5 335,236.0 Q309,292.5 273,292.5 Q289,236.0 273,179.5 Z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M335,236.0 H369" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="363" y="228.0" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text></svg></div></figure>
+<p><b>Ecuaciones</b></p>
+<ul>
+<li>Circuito inicial: X = <span style="text-decoration:overline">(A · B)</span>; Y = B ⊕ C; Z = X + Y. Es decir, <b>Z = <span style="text-decoration:overline">(A · B)</span> + (B ⊕ C)</b>.</li>
+<li>Circuito calculado: <b>Z = (<span style="text-decoration:overline">A</span> · <span style="text-decoration:overline">B</span> · <span style="text-decoration:overline">C</span>) + (<span style="text-decoration:overline">A</span> · <span style="text-decoration:overline">B</span> · C) + (<span style="text-decoration:overline">A</span> · B · <span style="text-decoration:overline">C</span>) + (<span style="text-decoration:overline">A</span> · B · C) + (A · <span style="text-decoration:overline">B</span> · <span style="text-decoration:overline">C</span>) + (A · <span style="text-decoration:overline">B</span> · C) + (A · B · <span style="text-decoration:overline">C</span>)</b></li>
+</ul>
+</div></details>
+<h5>Ejercicio 2 (equivale al 70 % de los contenidos a aprobar)</h5>
+<p>Dado el Modelo de Procesador, pedir y ejecutar la instrucción <code>MOV B,1000</code> ubicada en la posición de memoria 0011. El dato a mover es 1000. Valor inicial A: 1101. Valor inicial B: 0011. Seguir estrictamente el checklist.</p>
+<p class="fuente">Fuente: «Primer Parcial Arquitectura de Computadoras II - INE 101» (carpeta finales/). Esquema del modelo: <a href="modelo-procesador/modelo-procesador.html">modelo de procesador</a>.</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-IV</h4>
+<p><span class="tag">T07</span> 9/10/2025</p>
+<h5>Ejercicio 1 (equivale al 30 % de los contenidos a aprobar)</h5>
+<p>Dado el siguiente circuito:</p>
+<ol type="a"><li>Encontrar su tabla de verdad</li></ol>
+<p>Dada la tabla de verdad calculada:</p>
+<ol type="a" start="2"><li>encontrar el circuito que la implementa, mediante el procedimiento que hemos aprendido.</li></ol>
+<p>Escribir las ecuaciones del circuito inicial y del circuito calculado.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 430 210" role="img" aria-label="Circuito: A y B entran a una XNOR; B y C a una OR; las dos salidas entran a una AND que da Z" style="display:block;margin:0 auto;width:100%;min-width:280px;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito: A y B entran a una XNOR; B y C a una OR; las dos salidas entran a una AND que da Z</title><text x="30" y="35" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><text x="30" y="110" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><text x="30" y="185" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><text x="400" y="98" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text><path d="M160,20 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M151,20 q18,25 0,50" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="225" cy="45" r="5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M160,140 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M300,80 h35 a25,25 0 0 1 0,50 h-35 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,30 H158.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,105 H100 M100,60 V150 M100,60 H158.5 M100,150 H167.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,180 H167.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M230,45 H265 V90 H300" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M220,165 H265 V120 H300" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M360,105 H415" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="100" cy="105" r="3.5" style="fill:currentColor"/></svg></div></figure>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>a. Tabla de verdad</b> (X es la salida de la compuerta de arriba; Y, la de abajo)</p>
+<div class="tw" style="max-width:380px"><table>
+<tr><th>A</th><th>B</th><th>C</th><th>X</th><th>Y</th><th>Z</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td><b>0</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td><b>0</b></td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td><b>0</b></td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td><b>0</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+</table></div>
+<p><b>b. Circuito calculado</b>: una AND por cada fila con Z = 1 (con inversor donde la variable vale 0) y una OR que las reúne.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 357 224" role="img" aria-label="Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas" style="display:block;margin:0 auto;width:100%;min-width:300px;max-width:392px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas</title><text x="34" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><path d="M34,32 V198" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="58" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><path d="M58,32 V198" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="82" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><path d="M82,32 V198" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M140,61 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,68 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="68" r="3" style="fill:currentColor"/><circle cx="135.5" cy="68" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,80 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="80" r="3" style="fill:currentColor"/><circle cx="135.5" cy="80" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,92 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="92" r="3" style="fill:currentColor"/><path d="M181,80 H223.0 V112.0 H252.2" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,113 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,120 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="120" r="3" style="fill:currentColor"/><path d="M58,132 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="132" r="3" style="fill:currentColor"/><path d="M82,144 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="144" r="3" style="fill:currentColor"/><circle cx="135.5" cy="144" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,132 H210.0 V132.0 H255.0" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,165 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,172 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="172" r="3" style="fill:currentColor"/><path d="M58,184 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="184" r="3" style="fill:currentColor"/><path d="M82,196 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="196" r="3" style="fill:currentColor"/><path d="M181,184 H223.0 V152.0 H252.2" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M247,98.0 Q283,98.0 309,132.0 Q283,166.0 247,166.0 Q263,132.0 247,98.0 Z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M309,132.0 H343" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="337" y="124.0" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text></svg></div></figure>
+<p><b>Ecuaciones</b></p>
+<ul>
+<li>Circuito inicial: X = <span style="text-decoration:overline">(A ⊕ B)</span>; Y = B + C; Z = X · Y. Es decir, <b>Z = <span style="text-decoration:overline">(A ⊕ B)</span> · (B + C)</b>.</li>
+<li>Circuito calculado: <b>Z = (<span style="text-decoration:overline">A</span> · <span style="text-decoration:overline">B</span> · C) + (A · B · <span style="text-decoration:overline">C</span>) + (A · B · C)</b></li>
+</ul>
+</div></details>
+<h5>Ejercicio 2 (equivale al 70 % de los contenidos a aprobar)</h5>
+<p>Dado el Modelo de Procesador, pedir y ejecutar la instrucción <code>MOV B,1100</code> ubicada en la posición de memoria 1010. El dato a mover es 1100. Valor inicial A: 1000. Valor inicial B: 1010. Seguir estrictamente el checklist.</p>
+<p class="fuente">Fuente: «Primer Parcial Arquitectura de Computadoras II - T07 0010» (carpeta finales/). Esquema del modelo: <a href="modelo-procesador/modelo-procesador.html">modelo de procesador</a>.</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-V</h4>
+<p><span class="tag">T04</span> 2026</p>
+<h5>Ejercicio 1 (equivale al 25 % de los contenidos a aprobar)</h5>
+<p>Dado el siguiente circuito:</p>
+<ol type="a"><li>Encontrar su tabla de verdad</li></ol>
+<p>Dada la tabla de verdad calculada:</p>
+<ol type="a" start="2"><li>Encontrar el circuito que la implementa, mediante el procedimiento que hemos aprendido.</li><li>Escribir las ecuaciones del circuito inicial y del circuito calculado.</li></ol>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 430 210" role="img" aria-label="Circuito: A y B entran a una AND; B y C a una XNOR; las dos salidas entran a una OR que da Z" style="display:block;margin:0 auto;width:100%;min-width:280px;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito: A y B entran a una AND; B y C a una XNOR; las dos salidas entran a una OR que da Z</title><text x="30" y="35" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><text x="30" y="110" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><text x="30" y="185" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><text x="400" y="98" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text><path d="M160,20 h35 a25,25 0 0 1 0,50 h-35 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M160,140 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M151,140 q18,25 0,50" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="225" cy="165" r="5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M300,80 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,30 H160" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,105 H100 M100,60 V150 M100,60 H160 M100,150 H158.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,180 H158.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M220,45 H265 V90 H307.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M230,165 H265 V120 H307.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M360,105 H415" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="100" cy="105" r="3.5" style="fill:currentColor"/></svg></div></figure>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>a. Tabla de verdad</b> (X es la salida de la compuerta de arriba; Y, la de abajo)</p>
+<div class="tw" style="max-width:380px"><table>
+<tr><th>A</th><th>B</th><th>C</th><th>X</th><th>Y</th><th>Z</th></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b>1</b></td></tr>
+</table></div>
+<p><b>b. Circuito calculado</b>: una AND por cada fila con Z = 1 (con inversor donde la variable vale 0) y una OR que las reúne.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 370 328" role="img" aria-label="Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas" style="display:block;margin:0 auto;width:100%;min-width:300px;max-width:407px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas</title><text x="34" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><path d="M34,32 V302" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="58" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><path d="M58,32 V302" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="82" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><path d="M82,32 V302" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M140,61 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,68 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="68" r="3" style="fill:currentColor"/><circle cx="135.5" cy="68" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,80 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="80" r="3" style="fill:currentColor"/><circle cx="135.5" cy="80" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,92 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="92" r="3" style="fill:currentColor"/><circle cx="135.5" cy="92" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,80 H236.0 V144.0 H263.6" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,113 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,120 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="120" r="3" style="fill:currentColor"/><circle cx="135.5" cy="120" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,132 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="132" r="3" style="fill:currentColor"/><path d="M82,144 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="144" r="3" style="fill:currentColor"/><path d="M181,132 H223.0 V164.0 H266.9" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,165 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,172 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="172" r="3" style="fill:currentColor"/><path d="M58,184 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="184" r="3" style="fill:currentColor"/><circle cx="135.5" cy="184" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,196 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="196" r="3" style="fill:currentColor"/><circle cx="135.5" cy="196" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,184 H210.0 V184.0 H268.0" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,217 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,224 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="224" r="3" style="fill:currentColor"/><path d="M58,236 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="236" r="3" style="fill:currentColor"/><path d="M82,248 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="248" r="3" style="fill:currentColor"/><circle cx="135.5" cy="248" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,236 H223.0 V204.0 H266.9" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,269 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,276 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="276" r="3" style="fill:currentColor"/><path d="M58,288 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="288" r="3" style="fill:currentColor"/><path d="M82,300 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="300" r="3" style="fill:currentColor"/><path d="M181,288 H236.0 V224.0 H263.6" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M260,130.0 Q296,130.0 322,184.0 Q296,238.0 260,238.0 Q276,184.0 260,130.0 Z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M322,184.0 H356" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="350" y="176.0" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text></svg></div></figure>
+<p><b>c. Ecuaciones</b></p>
+<ul>
+<li>Circuito inicial: X = A · B; Y = <span style="text-decoration:overline">(B ⊕ C)</span>; Z = X + Y. Es decir, <b>Z = (A · B) + <span style="text-decoration:overline">(B ⊕ C)</span></b>.</li>
+<li>Circuito calculado: <b>Z = (<span style="text-decoration:overline">A</span> · <span style="text-decoration:overline">B</span> · <span style="text-decoration:overline">C</span>) + (<span style="text-decoration:overline">A</span> · B · C) + (A · <span style="text-decoration:overline">B</span> · <span style="text-decoration:overline">C</span>) + (A · B · <span style="text-decoration:overline">C</span>) + (A · B · C)</b></li>
+</ul>
+</div></details>
+<h5>Ejercicio 2 (equivale al 25 % de los contenidos a aprobar)</h5>
+<p>Dado el diagrama temporal descripto a continuación describiendo las entradas a un FF D-latch: Dibujar la salida Q.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 640 195" role="img" aria-label="Diagrama temporal con las entradas D y Ck de un D-latch; la salida Q está en blanco para dibujarla" style="display:block;margin:0 auto;width:100%;min-width:520px;max-width:640px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Diagrama temporal con las entradas D y Ck de un D-latch; la salida Q está en blanco para dibujarla</title><text x="18" y="50" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">D</text><text x="18" y="112" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Ck</text><text x="18" y="172" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Q</text><path d="M40.0,52 H93.1 V15 H134.6 V52 H207.0 V15 H221.4 V52 H235.0 V15 H260.9 V52 H286.5 V15 H300.0 V52 H406.6 V15 H431.3 V52 H450.6 V15 H474.1 V52 H544.8 V15 H567.9 V52 H630.0" style="fill:none;stroke:currentColor;stroke-width:1.8"/><path d="M40.0,114 H96.8 V77 H161.8 V114 H186.5 V77 H249.4 V114 H274.5 V77 H337.9 V114 H362.2 V77 H423.9 V114 H447.3 V77 H510.3 V114 H532.9 V77 H598.3 V114 H630.0" style="fill:none;stroke:currentColor;stroke-width:1.8"/></svg></div></figure>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p>El D-latch <b>copia D en Q mientras Ck = 1</b> y, con Ck = 0, mantiene el último valor. Antes del primer pulso de Ck no se sabe cuánto vale Q (zona marcada). En el 5.º pulso, D sube apenas después que Ck: por eso Q baja un instante.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 640 195" role="img" aria-label="Solución: salida Q del D-latch para las señales D y Ck dadas" style="display:block;margin:0 auto;width:100%;min-width:520px;max-width:640px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Solución: salida Q del D-latch para las señales D y Ck dadas</title><rect x="40.0" y="144" width="56.8" height="37" style="fill:var(--warn-soft);stroke:var(--warn);stroke-width:1;stroke-dasharray:3 3"/><path d="M96.8,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M161.8,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M186.5,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M249.4,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M274.5,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M337.9,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M362.2,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M423.9,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M447.3,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M510.3,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M532.9,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M598.3,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><text x="18" y="50" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">D</text><text x="18" y="112" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Ck</text><text x="18" y="168" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Q</text><path d="M40.0,52 H93.1 V15 H134.6 V52 H207.0 V15 H221.4 V52 H235.0 V15 H260.9 V52 H286.5 V15 H300.0 V52 H406.6 V15 H431.3 V52 H450.6 V15 H474.1 V52 H544.8 V15 H567.9 V52 H630.0" style="fill:none;stroke:currentColor;stroke-width:1.8"/><path d="M40.0,114 H96.8 V77 H161.8 V114 H186.5 V77 H249.4 V114 H274.5 V77 H337.9 V114 H362.2 V77 H423.9 V114 H447.3 V77 H510.3 V114 H532.9 V77 H598.3 V114 H630.0" style="fill:none;stroke:currentColor;stroke-width:1.8"/><path d="M96.8,144 H134.6 V181 H161.8 V181 H186.5 V181 H207.0 V144 H221.4 V181 H235.0 V144 H249.4 V144 H260.9 V144 H274.5 V181 H286.5 V144 H300.0 V181 H337.9 V181 H362.2 V181 H406.6 V144 H423.9 V144 H431.3 V144 H447.3 V181 H450.6 V144 H474.1 V181 H510.3 V181 H532.9 V181 H544.8 V144 H567.9 V181 H598.3 V181 H630.0" style="fill:none;stroke:var(--accent);stroke-width:2.6"/></svg></div></figure>
+</div></details>
+<h5>Ejercicio 3 (equivale al 50 % de los contenidos a aprobar)</h5>
+<p>Dado el Modelo de Procesador, pedir y ejecutar la instrucción <code>MOV A,[0110]</code> ubicada en la posición de memoria 0010. El dato a mover es 0111. Seguir estrictamente el checklist. Completar al menos los tres primeros ciclos correctamente.</p>
+<p class="fuente">Fuente: «Examen Parcial 1 - Arquitectura de Computadoras II (Técnica)» y «Primer Parcial - Arquitectura de Computadoras 11 (INC)» (carpeta finales/). Esquema del modelo: <a href="modelo-procesador/modelo-procesador.html">modelo de procesador</a>.</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-VI</h4>
+<p><span class="tag">T02</span> 10/08, sin año</p>
+<h5>Ejercicio 1 (equivale al 25 % de los contenidos a aprobar)</h5>
+<p>Dado el siguiente circuito:</p>
+<ol type="a"><li>Encontrar su tabla de verdad</li></ol>
+<p>Dada la tabla de verdad calculada:</p>
+<ol type="a" start="2"><li>Encontrar el circuito que la implementa, mediante el procedimiento que hemos aprendido.</li><li>Escribir las ecuaciones del circuito inicial y del circuito calculado.</li></ol>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 430 210" role="img" aria-label="Circuito: A y B entran a una NAND; B y C a una OR; las dos salidas entran a una XOR que da Z" style="display:block;margin:0 auto;width:100%;min-width:280px;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito: A y B entran a una NAND; B y C a una OR; las dos salidas entran a una XOR que da Z</title><text x="30" y="35" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><text x="30" y="110" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><text x="30" y="185" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><text x="400" y="98" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text><path d="M160,20 h35 a25,25 0 0 1 0,50 h-35 z" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="225" cy="45" r="5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M160,140 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M300,80 q42,0 60,25 q-18,25 -60,25 q18,-25 0,-50 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M291,80 q18,25 0,50" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,30 H160" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,105 H100 M100,60 V150 M100,60 H160 M100,150 H167.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M42,180 H167.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M230,45 H265 V90 H298.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M220,165 H265 V120 H298.5" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M360,105 H415" style="fill:none;stroke:currentColor;stroke-width:2"/><circle cx="100" cy="105" r="3.5" style="fill:currentColor"/></svg></div></figure>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>a. Tabla de verdad</b> (X es la salida de la compuerta de arriba; Y, la de abajo)</p>
+<div class="tw" style="max-width:380px"><table>
+<tr><th>A</th><th>B</th><th>C</th><th>X</th><th>Y</th><th>Z</th></tr>
+<tr style="background:var(--accent-soft)"><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td><b>0</b></td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td><b>0</b></td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b>0</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td><b>0</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+<tr style="background:var(--accent-soft)"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td><b>1</b></td></tr>
+</table></div>
+<p><b>b. Circuito calculado</b>: una AND por cada fila con Z = 1 (con inversor donde la variable vale 0) y una OR que las reúne.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 363 276" role="img" aria-label="Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas" style="display:block;margin:0 auto;width:100%;min-width:300px;max-width:399px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Circuito calculado: una AND por cada combinación que da 1 y una OR que reúne las salidas</title><text x="34" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">A</text><path d="M34,32 V250" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="58" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">B</text><path d="M58,32 V250" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="82" y="24" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">C</text><path d="M82,32 V250" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M140,61 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,68 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="68" r="3" style="fill:currentColor"/><circle cx="135.5" cy="68" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M58,80 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="80" r="3" style="fill:currentColor"/><circle cx="135.5" cy="80" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,92 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="92" r="3" style="fill:currentColor"/><circle cx="135.5" cy="92" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,80 H229.5 V128.0 H257.3" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,113 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,120 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="120" r="3" style="fill:currentColor"/><path d="M58,132 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="132" r="3" style="fill:currentColor"/><circle cx="135.5" cy="132" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M82,144 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="144" r="3" style="fill:currentColor"/><circle cx="135.5" cy="144" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,132 H216.5 V148.0 H260.6" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,165 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,172 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="172" r="3" style="fill:currentColor"/><path d="M58,184 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="184" r="3" style="fill:currentColor"/><path d="M82,196 H131" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="196" r="3" style="fill:currentColor"/><circle cx="135.5" cy="196" r="4.5" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M181,184 H216.5 V168.0 H260.6" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M140,217 h22 a19,19 0 0 1 0,38 h-22 z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M34,224 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="34" cy="224" r="3" style="fill:currentColor"/><path d="M58,236 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="58" cy="236" r="3" style="fill:currentColor"/><path d="M82,248 H140" style="fill:none;stroke:currentColor;stroke-width:1.6"/><circle cx="82" cy="248" r="3" style="fill:currentColor"/><path d="M181,236 H229.5 V188.0 H257.3" style="fill:none;stroke:currentColor;stroke-width:1.6"/><path d="M253,114.0 Q289,114.0 315,158.0 Q289,202.0 253,202.0 Q269,158.0 253,114.0 Z" style="fill:none;stroke:currentColor;stroke-width:2"/><path d="M315,158.0 H349" style="fill:none;stroke:currentColor;stroke-width:2"/><text x="343" y="150.0" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Z</text></svg></div></figure>
+<p><b>c. Ecuaciones</b></p>
+<ul>
+<li>Circuito inicial: X = <span style="text-decoration:overline">(A · B)</span>; Y = B + C; Z = X ⊕ Y. Es decir, <b>Z = <span style="text-decoration:overline">(A · B)</span> ⊕ (B + C)</b>.</li>
+<li>Circuito calculado: <b>Z = (<span style="text-decoration:overline">A</span> · <span style="text-decoration:overline">B</span> · <span style="text-decoration:overline">C</span>) + (A · <span style="text-decoration:overline">B</span> · <span style="text-decoration:overline">C</span>) + (A · B · <span style="text-decoration:overline">C</span>) + (A · B · C)</b></li>
+</ul>
+</div></details>
+<h5>Ejercicio 2 (equivale al 25 % de los contenidos a aprobar)</h5>
+<p>Dado el siguiente diagrama temporal describiendo las entradas a un FF D-latch: Dibujar la salida Q.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 640 195" role="img" aria-label="Diagrama temporal con las entradas D y Ck de un D-latch; la salida Q está en blanco para dibujarla" style="display:block;margin:0 auto;width:100%;min-width:520px;max-width:640px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Diagrama temporal con las entradas D y Ck de un D-latch; la salida Q está en blanco para dibujarla</title><text x="18" y="50" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">D</text><text x="18" y="112" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Ck</text><text x="18" y="172" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Q</text><path d="M40.0,52 H112.1 V15 H135.1 V52 H183.2 V15 H244.6 V52 H284.5 V15 H298.2 V52 H380.7 V15 H393.3 V52 H514.6 V15 H543.4 V52 H557.9 V15 H583.8 V52 H630.0" style="fill:none;stroke:currentColor;stroke-width:1.8"/><path d="M40.0,114 H103.3 V77 H128.4 V114 H191.3 V77 H215.7 V114 H278.2 V77 H302.3 V114 H364.8 V77 H389.6 V114 H451.3 V77 H476.1 V114 H539.4 V77 H563.8 V114 H630.0" style="fill:none;stroke:currentColor;stroke-width:1.8"/></svg></div></figure>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p>El D-latch <b>copia D en Q mientras Ck = 1</b> y, con Ck = 0, mantiene el último valor. Antes del primer pulso de Ck no se sabe cuánto vale Q (zona marcada). En el 6.º pulso, D baja apenas después de que sube Ck y vuelve a subir antes de que Ck baje: por eso Q hace un pulso muy corto.</p>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 640 195" role="img" aria-label="Solución: salida Q del D-latch para las señales D y Ck dadas" style="display:block;margin:0 auto;width:100%;min-width:520px;max-width:640px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Solución: salida Q del D-latch para las señales D y Ck dadas</title><rect x="40.0" y="144" width="63.3" height="37" style="fill:var(--warn-soft);stroke:var(--warn);stroke-width:1;stroke-dasharray:3 3"/><path d="M103.3,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M128.4,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M191.3,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M215.7,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M278.2,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M302.3,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M364.8,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M389.6,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M451.3,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M476.1,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M539.4,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><path d="M563.8,10 V184" style="fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 4"/><text x="18" y="50" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">D</text><text x="18" y="112" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Ck</text><text x="18" y="168" text-anchor="middle" font-size="15" font-weight="700" style="fill:currentColor">Q</text><path d="M40.0,52 H112.1 V15 H135.1 V52 H183.2 V15 H244.6 V52 H284.5 V15 H298.2 V52 H380.7 V15 H393.3 V52 H514.6 V15 H543.4 V52 H557.9 V15 H583.8 V52 H630.0" style="fill:none;stroke:currentColor;stroke-width:1.8"/><path d="M40.0,114 H103.3 V77 H128.4 V114 H191.3 V77 H215.7 V114 H278.2 V77 H302.3 V114 H364.8 V77 H389.6 V114 H451.3 V77 H476.1 V114 H539.4 V77 H563.8 V114 H630.0" style="fill:none;stroke:currentColor;stroke-width:1.8"/><path d="M103.3,181 H112.1 V144 H128.4 V144 H135.1 V144 H183.2 V144 H191.3 V144 H215.7 V144 H244.6 V144 H278.2 V181 H284.5 V144 H298.2 V181 H302.3 V181 H364.8 V181 H380.7 V144 H389.6 V144 H393.3 V144 H451.3 V181 H476.1 V181 H514.6 V181 H539.4 V144 H543.4 V181 H557.9 V144 H563.8 V144 H583.8 V144 H630.0" style="fill:none;stroke:var(--accent);stroke-width:2.6"/></svg></div></figure>
+</div></details>
+<h5>Ejercicio 3 (equivale al 50 % de los contenidos a aprobar)</h5>
+<p>Dado el Modelo de Procesador, pedir y ejecutar la instrucción <code>MOV [1010],A</code> ubicada en la posición de memoria 0100. El dato a mover es 1011. Seguir estrictamente el checklist. Completar al menos los tres primeros ciclos correctamente.</p>
+<p class="fuente">Fuente: «Arquitectura de Computadoras II - Examen Parcial 1 (T02)» (carpeta finales/). Esquema del modelo: <a href="modelo-procesador/modelo-procesador.html">modelo de procesador</a>.</p>
+</article>
+</section>
+<section class="clase">
+<h3>2do Parcial</h3>
+<article class="tema">
+<h4>Instructivo: pasos y formato</h4>
+<p>Los seis puntos preguntan siempre lo mismo; cambian los números. El formato es el de un parcial corregido con nota 10.</p>
+<h5>Antes de empezar</h5>
+<ul>
+<li><b>Dirección en el bus</b> = segmento con un 0 agregado + desplazamiento. Instrucciones: <code>CS:IP</code>. Pila: <code>SS:SP</code> (no el CS ni el DS).</li>
+<li><b>En memoria va primero la parte baja</b>: si <code>SP = 4676</code> y se guarda <code>A0BE</code>, queda <code>4676: BE</code> y <code>4677: A0</code>.</li>
+<li><b>El IP que se guarda es el de la instrucción siguiente</b>: se le suma lo que ocupa la actual (<code>CALL</code> 3, <code>INT</code> 2, <code>PUSH</code> 1).</li>
+<li><b>Los movimientos van en tres columnas</b>: genérico, con los datos y resultado, cada valor en el renglón de su movimiento.</li>
+<li><b>La pila se escribe byte por byte</b>, desde el SP nuevo hasta la cima anterior.</li>
+</ul>
+<h5>Punto 1: CALL XXXX</h5>
+<ol class="steps">
+<li><b>1.a</b>: escribir <code>CS:IP</code> y hacer la suma del bus.</li>
+<li><b>1.b</b>: <code>SP ← SP − 2</code>, <code>[SP] ← IP</code> (IP + 3), <code>IP ← XXXX</code>. El número del <code>CALL</code> es el destino.</li>
+<li><b>1.c</b>: los 2 bytes del IP de retorno y la cima anterior.</li>
+</ol>
+<h5>Punto 2: PUSH AX</h5>
+<ol class="steps">
+<li><b>2.a</b>: está donde saltó el <code>CALL</code>: <code>CS:XXXX</code>. Sumar para el bus.</li>
+<li><b>2.b</b>: <code>SP ← SP − 2</code>, <code>[SP] ← AX</code>.</li>
+<li><b>2.c</b>: agregar AX arriba de lo que ya había (4 bytes en total).</li>
+</ol>
+<h5>Punto 3: INT xx</h5>
+<ol class="steps">
+<li><b>3.a</b>: <code>CS:(XXXX + 1)</code>, porque <code>PUSH AX</code> ocupa 1 byte.</li>
+<li><b>3.b</b>: tres veces <code>SP ← SP − 2</code> y guardar, en este orden: <b>RE, CS, IP</b> (XXXX + 3). Son los valores actuales, no los del vector.</li>
+<li><b>3.c</b>: 10 bytes en total.</li>
+<li><b>3.d</b>: <code>IP ← [xx × 4]</code>, <code>CS ← [xx × 4 + 2]</code>, <code>DI ← Flag I</code>. El <code>xx</code> es hexadecimal: pasarlo a binario y agregar dos ceros (62h = <code>0110 0010</code> → <code>01 1000 1000</code> = 188h). Mostrar los 4 bytes del vector en <code>0000:</code>.</li>
+<li><b>3.e</b>: <code>IRET</code>: IP, CS y RE, cada uno con <code>SP ← SP + 2</code>, y <code>EI ← Flag I</code>.</li>
+<li><b>3.f</b>: la misma pila que en 2.c.</li>
+<li><b>3.g</b>: no se puede enmascarar: es por software.</li>
+</ol>
+<h5>Punto 4: cómo termina la subrutina</h5>
+<ol class="steps">
+<li><b>4.a</b>: <code>POP AX</code> y <code>RET</code>.</li>
+<li><b>4.b</b>: <code>POP</code>: <code>AX ← [SP]</code>, <code>SP ← SP + 2</code>. <code>RET</code>: <code>IP ← [SP]</code>, <code>SP ← SP + 2</code>. Escribir la pila después de cada una; al final el SP vuelve al valor inicial.</li>
+</ol>
+<h5>Punto 5: esquema de la memoria</h5>
+<p>Tres bloques con sus direcciones (programa principal, subrutina y rutina del SO, que termina en <code>IRET</code>) y cuatro flechas: <code>CALL</code>, <code>INT</code>, <code>IRET</code>, <code>RET</code>.</p>
+<h5>Punto 6: el programa</h5>
+<ol class="steps">
+<li>Cargar el contador (<code>CX</code>) y las direcciones en registros índice (<code>SI</code>, <code>DI</code>, <code>BX</code>).</li>
+<li>Dentro del lazo: traer, operar, <b>preguntar por el error antes de guardar</b>, avanzar los índices, <code>DEC CX</code>, <code>JNZ</code>.</li>
+<li>Terminar con <code>INT 20</code> antes de la etiqueta del error, para no ejecutarla por accidente.</li>
+</ol>
+<div class="tw"><table>
+<tr><th>Si la consigna dice…</th><th>Usar</th></tr>
+<tr><td>números NATURALES</td><td><code>JC</code> (carry)</td></tr>
+<tr><td>números ENTEROS</td><td><code>JO</code> (overflow)</td></tr>
+<tr><td>de 8 bits</td><td><code>AL</code> y avanzar de a 1</td></tr>
+<tr><td>de 16 bits</td><td><code>AX</code> y avanzar de a 2</td></tr>
+<tr><td>«interrumpir la operación»</td><td>guardar el código de error y terminar</td></tr>
+<tr><td>«reemplazar el resultado»</td><td>guardar el valor pedido en ese elemento y seguir el lazo</td></tr>
+</table></div>
+<p>Para probarlo en DOSBox, cambiar <code>INT 20</code> por <code>MOV AH,4C</code> y <code>INT 21</code>, y reemplazar las etiquetas por direcciones.</p>
+<h5>Errores que aparecen en parciales resueltos</h5>
+<ul>
+<li>Guardar en la pila el destino del <code>CALL</code>, o el CS e IP del vector, en lugar de los de retorno.</li>
+<li>Sumar mal el IP de retorno del <code>INT</code>.</li>
+<li>Multiplicar el número de interrupción como si fuera decimal (65h × 4 es 194h).</li>
+<li>Usar el CS como segmento de la pila.</li>
+<li><b>No hacer el punto 6 o dejarlo incompleto</b>: los corregidos a los que les pasó tienen la nota con «Rec. Programa».</li>
+</ul>
+<p class="fuente">Fuente: parciales resueltos de la carpeta finales/, videos 42 a 48 y resumen de Assembler con Debug.</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-I</h4>
+<p><span class="tag">T17</span> 14/11/2024</p>
+<p>Dado el siguiente estado de la UCP (los registros que no aparecen no son usados por el programa que se está ejecutando):</p>
+<p><code>AX=4567, IP=3423, RE=7608, SP=7901, CS=5500, DS=5500, SS=AB00</code></p>
+<h5>Punto 1</h5>
+<p>Si la siguiente instrucción a ejecutar es <code>CALL 1336</code> que ocupa 3 bytes, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>1.a</b> Mediante las componentes XXXX:YYYY de la memoria, en qué dirección de memoria está la instrucción <code>CALL 1336</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscar esa instrucción.</li>
+<li><b>1.b</b> Qué movimientos de información ocurren durante la ejecución de <code>CALL 1336</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>1.c</b> Cómo queda la pila luego de la ejecución de <code>CALL 1336</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>1.a</b> <code>CALL 1336</code> está en <code>5500:3423</code> (CS:IP). En el bus de direcciones aparece <b><code>58423h</code></b>.</p>
+<pre><code>  55000
++  3423
+-------
+  58423</code></pre>
+<p><b>1.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 7901 − 2</td><td>SP = 78FF</td></tr>
+<tr><td>[SP] ← IP</td><td>[78FF] ← 3426</td><td>[78FF] = 3426</td></tr>
+<tr><td>IP ← XXXX</td><td>IP ← 1336</td><td>IP = 1336</td></tr>
+</table></div>
+<p>El IP que se guarda es el de la instrucción siguiente: 3423 + 3 = 3426.</p>
+<p><b>1.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AB00:78FF</code></td><td><code>26</code></td><td>IP de retorno 3426 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AB00:7900</code></td><td><code>34</code></td><td>IP de retorno 3426 (parte alta)</td></tr>
+<tr><td><code>AB00:7901</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 2</h5>
+<p>Si la subrutina empieza con <code>PUSH AX</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>2.a</b> Mediante las componentes XXXX:YYYY, donde se encuentra la instrucción <code>PUSH AX</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscarse la instrucción <code>PUSH AX</code>.</li>
+<li><b>2.b</b> Qué movimientos de información ocurren durante la ejecución de <code>PUSH AX</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>2.c</b> Cómo queda la pila luego de la ejecución de <code>PUSH AX</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>2.a</b> <code>PUSH AX</code> está en <code>5500:1336</code>. En el bus aparece <b><code>56336h</code></b>.</p>
+<pre><code>  55000
++  1336
+-------
+  56336</code></pre>
+<p><b>2.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 78FF − 2</td><td>SP = 78FD</td></tr>
+<tr><td>[SP] ← AX</td><td>[78FD] ← 4567</td><td>[78FD] = 4567</td></tr>
+</table></div>
+<p>AX no cambia (sigue en 4567).</p>
+<p><b>2.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AB00:78FD</code></td><td><code>67</code></td><td>AX = 4567 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AB00:78FE</code></td><td><code>45</code></td><td>AX = 4567 (parte alta)</td></tr>
+<tr><td><code>AB00:78FF</code></td><td><code>26</code></td><td>IP de retorno 3426 (parte baja)</td></tr>
+<tr><td><code>AB00:7900</code></td><td><code>34</code></td><td>IP de retorno 3426 (parte alta)</td></tr>
+<tr><td><code>AB00:7901</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 3</h5>
+<p>Si a <code>PUSH AX</code> (de un byte de longitud) sigue la instrucción <code>INT 65</code> (de dos bytes de longitud), cuyo vector de interrupciones contiene las componentes <code>CS=9000</code> e <code>IP=7824</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>3.a</b> Mediante las componentes XXXX:YYYY, en que posición de memoria se encuentra <code>INT 65</code> y cómo aparecerá la misma en el bus de direcciones.</li>
+<li><b>3.b</b> Qué movimientos de información se realizan durante su ejecución para poder resguardar información en la Pila.</li>
+<li><b>3.c</b> Cómo queda la pila luego de los movimientos de información que dispara la ejecución de <code>INT 65</code>.</li>
+<li><b>3.d</b> Cuáles son las acciones que faltan realizar para concluir con la ejecución de <code>INT 65</code> en relación con el flag I y la localización de la subrutina del SO que atiende <code>INT 65</code>. Describir la ubicación del vector de interrupción dentro de la Tabla de vectores.</li>
+<li><b>3.e</b> Con qué instrucción termina esta rutina que atiende la Interrupción por software, y qué movimientos de información genera su ejecución.</li>
+<li><b>3.f</b> Cómo queda la pila cuando finaliza la ejecución de esta subrutina del SO.</li>
+<li><b>3.g</b> Se puede enmascarar este tipo de interrupciones?</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>3.a</b> <code>INT 65</code> está en <code>5500:1337</code>, un byte después del <code>PUSH AX</code>. En el bus aparece <b><code>56337h</code></b>.</p>
+<pre><code>  55000
++  1337
+-------
+  56337</code></pre>
+<p><b>3.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 78FD − 2</td><td>SP = 78FB</td></tr>
+<tr><td>[SP] ← RE</td><td>[78FB] ← 7608</td><td>[78FB] = 7608</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 78FB − 2</td><td>SP = 78F9</td></tr>
+<tr><td>[SP] ← CS</td><td>[78F9] ← 5500</td><td>[78F9] = 5500</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 78F9 − 2</td><td>SP = 78F7</td></tr>
+<tr><td>[SP] ← IP</td><td>[78F7] ← 1339</td><td>[78F7] = 1339</td></tr>
+</table></div>
+<p>Se guarda el IP siguiente (1337 + 2 = 1339) y el CS actual, no los del vector.</p>
+<p><b>3.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AB00:78F7</code></td><td><code>39</code></td><td>IP de retorno 1339 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AB00:78F8</code></td><td><code>13</code></td><td>IP de retorno 1339 (parte alta)</td></tr>
+<tr><td><code>AB00:78F9</code></td><td><code>00</code></td><td>CS = 5500 (parte baja)</td></tr>
+<tr><td><code>AB00:78FA</code></td><td><code>55</code></td><td>CS = 5500 (parte alta)</td></tr>
+<tr><td><code>AB00:78FB</code></td><td><code>08</code></td><td>RE = 7608 (parte baja)</td></tr>
+<tr><td><code>AB00:78FC</code></td><td><code>76</code></td><td>RE = 7608 (parte alta)</td></tr>
+<tr><td><code>AB00:78FD</code></td><td><code>67</code></td><td>AX = 4567 (parte baja)</td></tr>
+<tr><td><code>AB00:78FE</code></td><td><code>45</code></td><td>AX = 4567 (parte alta)</td></tr>
+<tr><td><code>AB00:78FF</code></td><td><code>26</code></td><td>IP de retorno 3426 (parte baja)</td></tr>
+<tr><td><code>AB00:7900</code></td><td><code>34</code></td><td>IP de retorno 3426 (parte alta)</td></tr>
+<tr><td><code>AB00:7901</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.d</b> Falta cargar IP y CS desde la tabla de vectores y deshabilitar el flag I.</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [xx × 4]</td><td>IP ← [0194]</td><td>IP = 7824</td></tr>
+<tr><td>CS ← [xx × 4 + 2]</td><td>CS ← [0196]</td><td>CS = 9000</td></tr>
+<tr><td>DI ← Flag I</td><td>Disable Interrupt</td><td>I = 0</td></tr>
+</table></div>
+<p><b>Ubicación del vector</b>: la tabla arranca en <code>0000:0000</code> y cada vector ocupa 4 posiciones. 65h = <code>0110 0101</code>; multiplicar por 4 es agregarle dos ceros: <b>194h</b>.</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>Dirección</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>0000:0194</code></td><td><code>24</code></td><td>IP (parte baja)</td></tr>
+<tr><td><code>0000:0195</code></td><td><code>78</code></td><td>IP (parte alta)</td></tr>
+<tr><td><code>0000:0196</code></td><td><code>00</code></td><td>CS (parte baja)</td></tr>
+<tr><td><code>0000:0197</code></td><td><code>90</code></td><td>CS (parte alta)</td></tr>
+</table></div>
+<p><b>3.e</b> Termina con <code>IRET</code>:</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [78F7]</td><td>IP = 1339</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 78F7 + 2</td><td>SP = 78F9</td></tr>
+<tr><td>CS ← [SP]</td><td>CS ← [78F9]</td><td>CS = 5500</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 78F9 + 2</td><td>SP = 78FB</td></tr>
+<tr><td>RE ← [SP]</td><td>RE ← [78FB]</td><td>RE = 7608</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 78FB + 2</td><td>SP = 78FD</td></tr>
+<tr><td>EI ← Flag I</td><td>Enable Interrupt</td><td>I = 1</td></tr>
+</table></div>
+<p>Al recuperar el RE, los flags (incluido I) vuelven a como estaban antes del <code>INT</code>.</p>
+<p><b>3.f</b> La pila queda como antes del <code>INT</code>:</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AB00:78FD</code></td><td><code>67</code></td><td>AX = 4567 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AB00:78FE</code></td><td><code>45</code></td><td>AX = 4567 (parte alta)</td></tr>
+<tr><td><code>AB00:78FF</code></td><td><code>26</code></td><td>IP de retorno 3426 (parte baja)</td></tr>
+<tr><td><code>AB00:7900</code></td><td><code>34</code></td><td>IP de retorno 3426 (parte alta)</td></tr>
+<tr><td><code>AB00:7901</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.g</b> <b>No.</b> El flag I solo inhibe las interrupciones por hardware que llegan por INTR; <code>INT</code> es una instrucción del programa y se ejecuta siempre.</p>
+</div>
+</details>
+<h5>Punto 4</h5>
+<p>Puesto que la subrutina empezó con <code>PUSH AX</code> e <code>INT 65</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>4.a</b> Con qué instrucciones debe terminar.</li>
+<li><b>4.b</b> Qué movimientos ocurren cuando se ejecuta cada una, y cómo queda la pila luego de cada ejecución.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>4.a</b> Con <code>POP AX</code> y después <code>RET</code>. Se saca en el orden inverso al que se guardó. (El <code>IRET</code> es de la rutina del SO, no de esta subrutina.)</p>
+<p><b>4.b</b> <code>POP AX</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>AX ← [SP]</td><td>AX ← [78FD]</td><td>AX = 4567</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 78FD + 2</td><td>SP = 78FF</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AB00:78FF</code></td><td><code>26</code></td><td>IP de retorno 3426 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AB00:7900</code></td><td><code>34</code></td><td>IP de retorno 3426 (parte alta)</td></tr>
+<tr><td><code>AB00:7901</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><code>RET</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [78FF]</td><td>IP = 3426</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 78FF + 2</td><td>SP = 7901</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AB00:7901</code></td><td>—</td><td>cima anterior ← <b>SP</b></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 5</h5>
+<p>Realizar un esquema de la memoria, graficando el proceso llevado a cabo entre los Puntos 1 y 4 de este examen, arrancando en la posición de memoria donde se encuentra el llamado a subrutina del Punto 1, y mostrando qué recorrido realiza el procesador buscando instrucciones en la memoria, hasta volver a ese mismo punto.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 356 334" role="img" aria-label="Memoria con el programa principal, la subrutina y la rutina de INT 65, y los cuatro saltos numerados" style="display:block;margin:0 auto;width:100%;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Memoria con el programa principal, la subrutina y la rutina de INT 65, y los cuatro saltos numerados</title><text x="92" y="18" font-size="11" style="fill:var(--muted)">Subrutina · físico 56336</text><rect x="92" y="22" width="150" height="118" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="41" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">5500:1336</text><text x="104" y="41" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">PUSH AX</text><text x="84" y="63" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">1337</text><text x="104" y="63" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 65</text><text x="84" y="85" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">1339</text><text x="104" y="85" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="107" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="107" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">POP AX</text><text x="84" y="129" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="129" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">RET</text><text x="92" y="164" font-size="11" style="fill:var(--muted)">Programa principal · físico 58423</text><rect x="92" y="168" width="150" height="74" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="187" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">5500:3423</text><text x="104" y="187" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">CALL 1336</text><text x="84" y="209" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">3426</text><text x="104" y="209" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="231" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="231" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 20</text><text x="92" y="266" font-size="11" style="fill:var(--muted)">Rutina del SO (INT 65) · físico 97824</text><rect x="92" y="270" width="150" height="52" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="289" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">9000:7824</text><text x="104" y="289" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="311" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="311" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">IRET</text><path d="M242,183 H266 V37 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,37 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="266" cy="110" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="266" y="114" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">1</text><path d="M242,59 H292 V285 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,285 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="292" cy="172" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="292" y="176" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">2</text><path d="M242,307 H318 V81 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,81 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="318" cy="194" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="318" y="198" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">3</text><path d="M242,125 H344 V205 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,205 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="344" cy="165" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="344" y="169" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">4</text></svg></div></figure>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Salto</th><th>Instrucción</th><th>De → a</th></tr>
+<tr><td>1</td><td><code>CALL 1336</code></td><td><code>5500:3423</code> → <code>5500:1336</code></td></tr>
+<tr><td>2</td><td><code>INT 65</code></td><td><code>5500:1337</code> → <code>9000:7824</code></td></tr>
+<tr><td>3</td><td><code>IRET</code></td><td>vuelve a <code>5500:1339</code></td></tr>
+<tr><td>4</td><td><code>RET</code></td><td>vuelve a <code>5500:3426</code></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 6</h5>
+<p>Realizar un programa en lenguaje ensamblador, que sume dos vectores de 6 (seis) números NATURALES de 8 bits. Uno se encuentra en la dirección 3000, el otro se encuentra en la dirección 4000. El vector suma se encuentra en 2000. En caso de que la suma de algún elemento sea errónea, se deberá interrumpir la operación y guardar el Código de error FFh en la dirección BBB0.<br>Usar etiquetas para describir las direcciones de salto.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<pre><code>        MOV CX,0006   ; cuántos elementos
+        MOV SI,3000   ; primer vector
+        MOV DI,4000   ; segundo vector
+        MOV BX,2000   ; vector suma
+SUMA:   MOV AL,[SI]
+        ADD AL,[DI]
+        JC ERROR      ; ¿la suma dio mal?
+        MOV [BX],AL   ; guarda el resultado
+        ADD SI,0001   ; 1 byte por elemento
+        ADD DI,0001
+        ADD BX,0001
+        DEC CX
+        JNZ SUMA
+        INT 20        ; fin normal
+ERROR:  MOV AL,FF     ; código de error
+        MOV [BBB0],AL
+        INT 20        ; corta acá</code></pre>
+<p>NATURALES de 8 bits: se suma en <code>AL</code>, se avanza de a 1 y el error es el <b>carry</b> (<code>JC</code>).</p>
+</div>
+</details>
+<p class="fuente">Fuente: «Examen Parcial 2 - Arquitectura de Computadoras II (INF 210)» (carpeta finales/).</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-II</h4>
+<p><span class="tag">T15</span> 13/11</p>
+<p>Dado el siguiente estado de la UCP (los registros que no aparecen no son usados por el programa que se está ejecutando):</p>
+<p><code>AX=BCDE, IP=143A, RE=7540, SP=5789, CS=5400, DS=5400, SS=B300</code></p>
+<h5>Punto 1</h5>
+<p>Si la siguiente instrucción a ejecutar es <code>CALL 3534</code> que ocupa 3 bytes, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>1.a</b> Mediante las componentes XXXX:YYYY de la memoria, en qué dirección de memoria está la instrucción <code>CALL 3534</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscar esa instrucción.</li>
+<li><b>1.b</b> Qué movimientos de información ocurren durante la ejecución de <code>CALL 3534</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>1.c</b> Cómo queda la pila luego de la ejecución de <code>CALL 3534</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>1.a</b> <code>CALL 3534</code> está en <code>5400:143A</code> (CS:IP). En el bus de direcciones aparece <b><code>5543Ah</code></b>.</p>
+<pre><code>  54000
++  143A
+-------
+  5543A</code></pre>
+<p><b>1.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 5789 − 2</td><td>SP = 5787</td></tr>
+<tr><td>[SP] ← IP</td><td>[5787] ← 143D</td><td>[5787] = 143D</td></tr>
+<tr><td>IP ← XXXX</td><td>IP ← 3534</td><td>IP = 3534</td></tr>
+</table></div>
+<p>El IP que se guarda es el de la instrucción siguiente: 143A + 3 = 143D.</p>
+<p><b>1.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>B300:5787</code></td><td><code>3D</code></td><td>IP de retorno 143D (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>B300:5788</code></td><td><code>14</code></td><td>IP de retorno 143D (parte alta)</td></tr>
+<tr><td><code>B300:5789</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 2</h5>
+<p>Si la subrutina empieza con <code>PUSH AX</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>2.a</b> Mediante las componentes XXXX:YYYY, donde se encuentra la instrucción <code>PUSH AX</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscarse la instrucción <code>PUSH AX</code>.</li>
+<li><b>2.b</b> Qué movimientos de información ocurren durante la ejecución de <code>PUSH AX</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>2.c</b> Cómo queda la pila luego de la ejecución de <code>PUSH AX</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>2.a</b> <code>PUSH AX</code> está en <code>5400:3534</code>. En el bus aparece <b><code>57534h</code></b>.</p>
+<pre><code>  54000
++  3534
+-------
+  57534</code></pre>
+<p><b>2.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 5787 − 2</td><td>SP = 5785</td></tr>
+<tr><td>[SP] ← AX</td><td>[5785] ← BCDE</td><td>[5785] = BCDE</td></tr>
+</table></div>
+<p>AX no cambia (sigue en BCDE).</p>
+<p><b>2.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>B300:5785</code></td><td><code>DE</code></td><td>AX = BCDE (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>B300:5786</code></td><td><code>BC</code></td><td>AX = BCDE (parte alta)</td></tr>
+<tr><td><code>B300:5787</code></td><td><code>3D</code></td><td>IP de retorno 143D (parte baja)</td></tr>
+<tr><td><code>B300:5788</code></td><td><code>14</code></td><td>IP de retorno 143D (parte alta)</td></tr>
+<tr><td><code>B300:5789</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 3</h5>
+<p>Si a <code>PUSH AX</code> (de un byte de longitud) sigue la instrucción <code>INT 61</code> (de dos bytes de longitud), cuyo vector de interrupciones contiene las componentes <code>CS=3000</code> e <code>IP=3842</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>3.a</b> Mediante las componentes XXXX:YYYY, en que posición de memoria se encuentra <code>INT 61</code> y cómo aparecerá la misma en el bus de direcciones.</li>
+<li><b>3.b</b> Qué movimientos de información se realizan durante su ejecución para poder resguardar información en la Pila.</li>
+<li><b>3.c</b> Cómo queda la pila luego de los movimientos de información que dispara la ejecución de <code>INT 61</code>.</li>
+<li><b>3.d</b> Cuáles son las acciones que faltan realizar para concluir con la ejecución de <code>INT 61</code> en relación con el flag I y la localización de la subrutina del SO que atiende <code>INT 61</code>. Describir la ubicación del vector de interrupción dentro de la Tabla de vectores.</li>
+<li><b>3.e</b> Con qué instrucción termina esta rutina que atiende la Interrupción por software, y qué movimientos de información genera su ejecución.</li>
+<li><b>3.f</b> Cómo queda la pila cuando finaliza la ejecución de esta subrutina del SO.</li>
+<li><b>3.g</b> Se puede enmascarar este tipo de interrupciones?</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>3.a</b> <code>INT 61</code> está en <code>5400:3535</code>, un byte después del <code>PUSH AX</code>. En el bus aparece <b><code>57535h</code></b>.</p>
+<pre><code>  54000
++  3535
+-------
+  57535</code></pre>
+<p><b>3.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 5785 − 2</td><td>SP = 5783</td></tr>
+<tr><td>[SP] ← RE</td><td>[5783] ← 7540</td><td>[5783] = 7540</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 5783 − 2</td><td>SP = 5781</td></tr>
+<tr><td>[SP] ← CS</td><td>[5781] ← 5400</td><td>[5781] = 5400</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 5781 − 2</td><td>SP = 577F</td></tr>
+<tr><td>[SP] ← IP</td><td>[577F] ← 3537</td><td>[577F] = 3537</td></tr>
+</table></div>
+<p>Se guarda el IP siguiente (3535 + 2 = 3537) y el CS actual, no los del vector.</p>
+<p><b>3.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>B300:577F</code></td><td><code>37</code></td><td>IP de retorno 3537 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>B300:5780</code></td><td><code>35</code></td><td>IP de retorno 3537 (parte alta)</td></tr>
+<tr><td><code>B300:5781</code></td><td><code>00</code></td><td>CS = 5400 (parte baja)</td></tr>
+<tr><td><code>B300:5782</code></td><td><code>54</code></td><td>CS = 5400 (parte alta)</td></tr>
+<tr><td><code>B300:5783</code></td><td><code>40</code></td><td>RE = 7540 (parte baja)</td></tr>
+<tr><td><code>B300:5784</code></td><td><code>75</code></td><td>RE = 7540 (parte alta)</td></tr>
+<tr><td><code>B300:5785</code></td><td><code>DE</code></td><td>AX = BCDE (parte baja)</td></tr>
+<tr><td><code>B300:5786</code></td><td><code>BC</code></td><td>AX = BCDE (parte alta)</td></tr>
+<tr><td><code>B300:5787</code></td><td><code>3D</code></td><td>IP de retorno 143D (parte baja)</td></tr>
+<tr><td><code>B300:5788</code></td><td><code>14</code></td><td>IP de retorno 143D (parte alta)</td></tr>
+<tr><td><code>B300:5789</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.d</b> Falta cargar IP y CS desde la tabla de vectores y deshabilitar el flag I.</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [xx × 4]</td><td>IP ← [0184]</td><td>IP = 3842</td></tr>
+<tr><td>CS ← [xx × 4 + 2]</td><td>CS ← [0186]</td><td>CS = 3000</td></tr>
+<tr><td>DI ← Flag I</td><td>Disable Interrupt</td><td>I = 0</td></tr>
+</table></div>
+<p><b>Ubicación del vector</b>: la tabla arranca en <code>0000:0000</code> y cada vector ocupa 4 posiciones. 61h = <code>0110 0001</code>; multiplicar por 4 es agregarle dos ceros: <b>184h</b>.</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>Dirección</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>0000:0184</code></td><td><code>42</code></td><td>IP (parte baja)</td></tr>
+<tr><td><code>0000:0185</code></td><td><code>38</code></td><td>IP (parte alta)</td></tr>
+<tr><td><code>0000:0186</code></td><td><code>00</code></td><td>CS (parte baja)</td></tr>
+<tr><td><code>0000:0187</code></td><td><code>30</code></td><td>CS (parte alta)</td></tr>
+</table></div>
+<p><b>3.e</b> Termina con <code>IRET</code>:</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [577F]</td><td>IP = 3537</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 577F + 2</td><td>SP = 5781</td></tr>
+<tr><td>CS ← [SP]</td><td>CS ← [5781]</td><td>CS = 5400</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 5781 + 2</td><td>SP = 5783</td></tr>
+<tr><td>RE ← [SP]</td><td>RE ← [5783]</td><td>RE = 7540</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 5783 + 2</td><td>SP = 5785</td></tr>
+<tr><td>EI ← Flag I</td><td>Enable Interrupt</td><td>I = 1</td></tr>
+</table></div>
+<p>Al recuperar el RE, los flags (incluido I) vuelven a como estaban antes del <code>INT</code>.</p>
+<p><b>3.f</b> La pila queda como antes del <code>INT</code>:</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>B300:5785</code></td><td><code>DE</code></td><td>AX = BCDE (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>B300:5786</code></td><td><code>BC</code></td><td>AX = BCDE (parte alta)</td></tr>
+<tr><td><code>B300:5787</code></td><td><code>3D</code></td><td>IP de retorno 143D (parte baja)</td></tr>
+<tr><td><code>B300:5788</code></td><td><code>14</code></td><td>IP de retorno 143D (parte alta)</td></tr>
+<tr><td><code>B300:5789</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.g</b> <b>No.</b> El flag I solo inhibe las interrupciones por hardware que llegan por INTR; <code>INT</code> es una instrucción del programa y se ejecuta siempre.</p>
+</div>
+</details>
+<h5>Punto 4</h5>
+<p>Puesto que la subrutina empezó con <code>PUSH AX</code> e <code>INT 61</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>4.a</b> Con qué instrucciones debe terminar.</li>
+<li><b>4.b</b> Qué movimientos ocurren cuando se ejecuta cada una, y cómo queda la pila luego de cada ejecución.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>4.a</b> Con <code>POP AX</code> y después <code>RET</code>. Se saca en el orden inverso al que se guardó. (El <code>IRET</code> es de la rutina del SO, no de esta subrutina.)</p>
+<p><b>4.b</b> <code>POP AX</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>AX ← [SP]</td><td>AX ← [5785]</td><td>AX = BCDE</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 5785 + 2</td><td>SP = 5787</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>B300:5787</code></td><td><code>3D</code></td><td>IP de retorno 143D (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>B300:5788</code></td><td><code>14</code></td><td>IP de retorno 143D (parte alta)</td></tr>
+<tr><td><code>B300:5789</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><code>RET</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [5787]</td><td>IP = 143D</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 5787 + 2</td><td>SP = 5789</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>B300:5789</code></td><td>—</td><td>cima anterior ← <b>SP</b></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 5</h5>
+<p>Realizar un esquema de la memoria, graficando el proceso llevado a cabo entre los Puntos 1 y 4 de este examen, arrancando en la posición de memoria donde se encuentra el llamado a subrutina del Punto 1, y mostrando qué recorrido realiza el procesador buscando instrucciones en la memoria, hasta volver a ese mismo punto.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 356 334" role="img" aria-label="Memoria con el programa principal, la subrutina y la rutina de INT 61, y los cuatro saltos numerados" style="display:block;margin:0 auto;width:100%;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Memoria con el programa principal, la subrutina y la rutina de INT 61, y los cuatro saltos numerados</title><text x="92" y="18" font-size="11" style="fill:var(--muted)">Rutina del SO (INT 61) · físico 33842</text><rect x="92" y="22" width="150" height="52" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="41" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">3000:3842</text><text x="104" y="41" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="63" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="63" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">IRET</text><text x="92" y="98" font-size="11" style="fill:var(--muted)">Programa principal · físico 5543A</text><rect x="92" y="102" width="150" height="74" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="121" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">5400:143A</text><text x="104" y="121" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">CALL 3534</text><text x="84" y="143" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">143D</text><text x="104" y="143" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="165" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="165" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 20</text><text x="92" y="200" font-size="11" style="fill:var(--muted)">Subrutina · físico 57534</text><rect x="92" y="204" width="150" height="118" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="223" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">5400:3534</text><text x="104" y="223" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">PUSH AX</text><text x="84" y="245" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">3535</text><text x="104" y="245" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 61</text><text x="84" y="267" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">3537</text><text x="104" y="267" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="289" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="289" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">POP AX</text><text x="84" y="311" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="311" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">RET</text><path d="M242,117 H266 V219 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,219 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="266" cy="168" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="266" y="172" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">1</text><path d="M242,241 H292 V37 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,37 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="292" cy="139" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="292" y="143" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">2</text><path d="M242,59 H318 V263 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,263 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="318" cy="161" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="318" y="165" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">3</text><path d="M242,307 H344 V139 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,139 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="344" cy="223" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="344" y="227" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">4</text></svg></div></figure>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Salto</th><th>Instrucción</th><th>De → a</th></tr>
+<tr><td>1</td><td><code>CALL 3534</code></td><td><code>5400:143A</code> → <code>5400:3534</code></td></tr>
+<tr><td>2</td><td><code>INT 61</code></td><td><code>5400:3535</code> → <code>3000:3842</code></td></tr>
+<tr><td>3</td><td><code>IRET</code></td><td>vuelve a <code>5400:3537</code></td></tr>
+<tr><td>4</td><td><code>RET</code></td><td>vuelve a <code>5400:143D</code></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 6</h5>
+<p>Realizar un programa en lenguaje ensamblador, que sume dos vectores de 4 (cuatro) números ENTEROS de 8 bits. Uno se encuentra en la dirección 2200, el otro se encuentra en la dirección 2300. El vector suma se encuentra en 2500. En caso de que la suma de algún elemento sea errónea, se deberá interrumpir la operación y guardar el Código de error 80h en la dirección CD00.<br>Usar etiquetas para describir las direcciones de salto.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<pre><code>        MOV CX,0004   ; cuántos elementos
+        MOV SI,2200   ; primer vector
+        MOV DI,2300   ; segundo vector
+        MOV BX,2500   ; vector suma
+SUMA:   MOV AL,[SI]
+        ADD AL,[DI]
+        JO ERROR      ; ¿la suma dio mal?
+        MOV [BX],AL   ; guarda el resultado
+        ADD SI,0001   ; 1 byte por elemento
+        ADD DI,0001
+        ADD BX,0001
+        DEC CX
+        JNZ SUMA
+        INT 20        ; fin normal
+ERROR:  MOV AL,80     ; código de error
+        MOV [CD00],AL
+        INT 20        ; corta acá</code></pre>
+<p>ENTEROS de 8 bits: se suma en <code>AL</code>, se avanza de a 1 y el error es el <b>overflow</b> (<code>JO</code>).</p>
+</div>
+</details>
+<p class="fuente">Fuente: «Segundo Parcial AC 2 - Arquitectura de Computadoras (091)» (carpeta finales/).</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-III</h4>
+<p><span class="tag">T14</span> 13/11/2025</p>
+<p>Dado el siguiente estado de la UCP (los registros que no aparecen no son usados por el programa que se está ejecutando):</p>
+<p><code>AX=789A, IP=A0BB, RE=7506, SP=4678, CS=5300, DS=5300, SS=AC00</code></p>
+<h5>Punto 1</h5>
+<p>Si la siguiente instrucción a ejecutar es <code>CALL 1310</code> que ocupa 3 bytes, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>1.a</b> Mediante las componentes XXXX:YYYY de la memoria, en qué dirección de memoria está la instrucción <code>CALL 1310</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscar esa instrucción.</li>
+<li><b>1.b</b> Qué movimientos de información ocurren durante la ejecución de <code>CALL 1310</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>1.c</b> Cómo queda la pila luego de la ejecución de <code>CALL 1310</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>1.a</b> <code>CALL 1310</code> está en <code>5300:A0BB</code> (CS:IP). En el bus de direcciones aparece <b><code>5D0BBh</code></b>.</p>
+<pre><code>  53000
++  A0BB
+-------
+  5D0BB</code></pre>
+<p><b>1.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 4678 − 2</td><td>SP = 4676</td></tr>
+<tr><td>[SP] ← IP</td><td>[4676] ← A0BE</td><td>[4676] = A0BE</td></tr>
+<tr><td>IP ← XXXX</td><td>IP ← 1310</td><td>IP = 1310</td></tr>
+</table></div>
+<p>El IP que se guarda es el de la instrucción siguiente: A0BB + 3 = A0BE.</p>
+<p><b>1.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AC00:4676</code></td><td><code>BE</code></td><td>IP de retorno A0BE (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AC00:4677</code></td><td><code>A0</code></td><td>IP de retorno A0BE (parte alta)</td></tr>
+<tr><td><code>AC00:4678</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 2</h5>
+<p>Si la subrutina empieza con <code>PUSH AX</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>2.a</b> Mediante las componentes XXXX:YYYY, donde se encuentra la instrucción <code>PUSH AX</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscarse la instrucción <code>PUSH AX</code>.</li>
+<li><b>2.b</b> Qué movimientos de información ocurren durante la ejecución de <code>PUSH AX</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>2.c</b> Cómo queda la pila luego de la ejecución de <code>PUSH AX</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>2.a</b> <code>PUSH AX</code> está en <code>5300:1310</code>. En el bus aparece <b><code>54310h</code></b>.</p>
+<pre><code>  53000
++  1310
+-------
+  54310</code></pre>
+<p><b>2.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 4676 − 2</td><td>SP = 4674</td></tr>
+<tr><td>[SP] ← AX</td><td>[4674] ← 789A</td><td>[4674] = 789A</td></tr>
+</table></div>
+<p>AX no cambia (sigue en 789A).</p>
+<p><b>2.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AC00:4674</code></td><td><code>9A</code></td><td>AX = 789A (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AC00:4675</code></td><td><code>78</code></td><td>AX = 789A (parte alta)</td></tr>
+<tr><td><code>AC00:4676</code></td><td><code>BE</code></td><td>IP de retorno A0BE (parte baja)</td></tr>
+<tr><td><code>AC00:4677</code></td><td><code>A0</code></td><td>IP de retorno A0BE (parte alta)</td></tr>
+<tr><td><code>AC00:4678</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 3</h5>
+<p>Si a <code>PUSH AX</code> (de un byte de longitud) sigue la instrucción <code>INT 62</code> (de dos bytes de longitud), cuyo vector de interrupciones contiene las componentes <code>CS=8000</code> e <code>IP=5942</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>3.a</b> Mediante las componentes XXXX:YYYY, en que posición de memoria se encuentra <code>INT 62</code> y cómo aparecerá la misma en el bus de direcciones.</li>
+<li><b>3.b</b> Qué movimientos de información se realizan durante su ejecución para poder resguardar información en la Pila.</li>
+<li><b>3.c</b> Cómo queda la pila luego de los movimientos de información que dispara la ejecución de <code>INT 62</code>.</li>
+<li><b>3.d</b> Cuáles son las acciones que faltan realizar para concluir con la ejecución de <code>INT 62</code> en relación con el flag I y la localización de la subrutina del SO que atiende <code>INT 62</code>. Describir la ubicación del vector de interrupción dentro de la Tabla de vectores.</li>
+<li><b>3.e</b> Con qué instrucción termina esta rutina que atiende la Interrupción por software, y qué movimientos de información genera su ejecución.</li>
+<li><b>3.f</b> Cómo queda la pila cuando finaliza la ejecución de esta subrutina del SO.</li>
+<li><b>3.g</b> Se puede enmascarar este tipo de interrupciones?</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>3.a</b> <code>INT 62</code> está en <code>5300:1311</code>, un byte después del <code>PUSH AX</code>. En el bus aparece <b><code>54311h</code></b>.</p>
+<pre><code>  53000
++  1311
+-------
+  54311</code></pre>
+<p><b>3.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 4674 − 2</td><td>SP = 4672</td></tr>
+<tr><td>[SP] ← RE</td><td>[4672] ← 7506</td><td>[4672] = 7506</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 4672 − 2</td><td>SP = 4670</td></tr>
+<tr><td>[SP] ← CS</td><td>[4670] ← 5300</td><td>[4670] = 5300</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 4670 − 2</td><td>SP = 466E</td></tr>
+<tr><td>[SP] ← IP</td><td>[466E] ← 1313</td><td>[466E] = 1313</td></tr>
+</table></div>
+<p>Se guarda el IP siguiente (1311 + 2 = 1313) y el CS actual, no los del vector.</p>
+<p><b>3.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AC00:466E</code></td><td><code>13</code></td><td>IP de retorno 1313 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AC00:466F</code></td><td><code>13</code></td><td>IP de retorno 1313 (parte alta)</td></tr>
+<tr><td><code>AC00:4670</code></td><td><code>00</code></td><td>CS = 5300 (parte baja)</td></tr>
+<tr><td><code>AC00:4671</code></td><td><code>53</code></td><td>CS = 5300 (parte alta)</td></tr>
+<tr><td><code>AC00:4672</code></td><td><code>06</code></td><td>RE = 7506 (parte baja)</td></tr>
+<tr><td><code>AC00:4673</code></td><td><code>75</code></td><td>RE = 7506 (parte alta)</td></tr>
+<tr><td><code>AC00:4674</code></td><td><code>9A</code></td><td>AX = 789A (parte baja)</td></tr>
+<tr><td><code>AC00:4675</code></td><td><code>78</code></td><td>AX = 789A (parte alta)</td></tr>
+<tr><td><code>AC00:4676</code></td><td><code>BE</code></td><td>IP de retorno A0BE (parte baja)</td></tr>
+<tr><td><code>AC00:4677</code></td><td><code>A0</code></td><td>IP de retorno A0BE (parte alta)</td></tr>
+<tr><td><code>AC00:4678</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.d</b> Falta cargar IP y CS desde la tabla de vectores y deshabilitar el flag I.</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [xx × 4]</td><td>IP ← [0188]</td><td>IP = 5942</td></tr>
+<tr><td>CS ← [xx × 4 + 2]</td><td>CS ← [018A]</td><td>CS = 8000</td></tr>
+<tr><td>DI ← Flag I</td><td>Disable Interrupt</td><td>I = 0</td></tr>
+</table></div>
+<p><b>Ubicación del vector</b>: la tabla arranca en <code>0000:0000</code> y cada vector ocupa 4 posiciones. 62h = <code>0110 0010</code>; multiplicar por 4 es agregarle dos ceros: <b>188h</b>.</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>Dirección</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>0000:0188</code></td><td><code>42</code></td><td>IP (parte baja)</td></tr>
+<tr><td><code>0000:0189</code></td><td><code>59</code></td><td>IP (parte alta)</td></tr>
+<tr><td><code>0000:018A</code></td><td><code>00</code></td><td>CS (parte baja)</td></tr>
+<tr><td><code>0000:018B</code></td><td><code>80</code></td><td>CS (parte alta)</td></tr>
+</table></div>
+<p><b>3.e</b> Termina con <code>IRET</code>:</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [466E]</td><td>IP = 1313</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 466E + 2</td><td>SP = 4670</td></tr>
+<tr><td>CS ← [SP]</td><td>CS ← [4670]</td><td>CS = 5300</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 4670 + 2</td><td>SP = 4672</td></tr>
+<tr><td>RE ← [SP]</td><td>RE ← [4672]</td><td>RE = 7506</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 4672 + 2</td><td>SP = 4674</td></tr>
+<tr><td>EI ← Flag I</td><td>Enable Interrupt</td><td>I = 1</td></tr>
+</table></div>
+<p>Al recuperar el RE, los flags (incluido I) vuelven a como estaban antes del <code>INT</code>.</p>
+<p><b>3.f</b> La pila queda como antes del <code>INT</code>:</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AC00:4674</code></td><td><code>9A</code></td><td>AX = 789A (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AC00:4675</code></td><td><code>78</code></td><td>AX = 789A (parte alta)</td></tr>
+<tr><td><code>AC00:4676</code></td><td><code>BE</code></td><td>IP de retorno A0BE (parte baja)</td></tr>
+<tr><td><code>AC00:4677</code></td><td><code>A0</code></td><td>IP de retorno A0BE (parte alta)</td></tr>
+<tr><td><code>AC00:4678</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.g</b> <b>No.</b> El flag I solo inhibe las interrupciones por hardware que llegan por INTR; <code>INT</code> es una instrucción del programa y se ejecuta siempre.</p>
+</div>
+</details>
+<h5>Punto 4</h5>
+<p>Puesto que la subrutina empezó con <code>PUSH AX</code> e <code>INT 62</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>4.a</b> Con qué instrucciones debe terminar.</li>
+<li><b>4.b</b> Qué movimientos ocurren cuando se ejecuta cada una, y cómo queda la pila luego de cada ejecución.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>4.a</b> Con <code>POP AX</code> y después <code>RET</code>. Se saca en el orden inverso al que se guardó. (El <code>IRET</code> es de la rutina del SO, no de esta subrutina.)</p>
+<p><b>4.b</b> <code>POP AX</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>AX ← [SP]</td><td>AX ← [4674]</td><td>AX = 789A</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 4674 + 2</td><td>SP = 4676</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AC00:4676</code></td><td><code>BE</code></td><td>IP de retorno A0BE (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AC00:4677</code></td><td><code>A0</code></td><td>IP de retorno A0BE (parte alta)</td></tr>
+<tr><td><code>AC00:4678</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><code>RET</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [4676]</td><td>IP = A0BE</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 4676 + 2</td><td>SP = 4678</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AC00:4678</code></td><td>—</td><td>cima anterior ← <b>SP</b></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 5</h5>
+<p>Realizar un esquema de la memoria, graficando el proceso llevado a cabo entre los Puntos 1 y 4 de este examen, arrancando en la posición de memoria donde se encuentra el llamado a subrutina del Punto 1, y mostrando qué recorrido realiza el procesador buscando instrucciones en la memoria, hasta volver a ese mismo punto.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 356 334" role="img" aria-label="Memoria con el programa principal, la subrutina y la rutina de INT 62, y los cuatro saltos numerados" style="display:block;margin:0 auto;width:100%;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Memoria con el programa principal, la subrutina y la rutina de INT 62, y los cuatro saltos numerados</title><text x="92" y="18" font-size="11" style="fill:var(--muted)">Subrutina · físico 54310</text><rect x="92" y="22" width="150" height="118" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="41" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">5300:1310</text><text x="104" y="41" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">PUSH AX</text><text x="84" y="63" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">1311</text><text x="104" y="63" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 62</text><text x="84" y="85" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">1313</text><text x="104" y="85" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="107" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="107" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">POP AX</text><text x="84" y="129" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="129" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">RET</text><text x="92" y="164" font-size="11" style="fill:var(--muted)">Programa principal · físico 5D0BB</text><rect x="92" y="168" width="150" height="74" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="187" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">5300:A0BB</text><text x="104" y="187" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">CALL 1310</text><text x="84" y="209" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">A0BE</text><text x="104" y="209" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="231" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="231" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 20</text><text x="92" y="266" font-size="11" style="fill:var(--muted)">Rutina del SO (INT 62) · físico 85942</text><rect x="92" y="270" width="150" height="52" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="289" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">8000:5942</text><text x="104" y="289" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="311" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="311" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">IRET</text><path d="M242,183 H266 V37 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,37 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="266" cy="110" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="266" y="114" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">1</text><path d="M242,59 H292 V285 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,285 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="292" cy="172" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="292" y="176" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">2</text><path d="M242,307 H318 V81 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,81 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="318" cy="194" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="318" y="198" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">3</text><path d="M242,125 H344 V205 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,205 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="344" cy="165" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="344" y="169" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">4</text></svg></div></figure>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Salto</th><th>Instrucción</th><th>De → a</th></tr>
+<tr><td>1</td><td><code>CALL 1310</code></td><td><code>5300:A0BB</code> → <code>5300:1310</code></td></tr>
+<tr><td>2</td><td><code>INT 62</code></td><td><code>5300:1311</code> → <code>8000:5942</code></td></tr>
+<tr><td>3</td><td><code>IRET</code></td><td>vuelve a <code>5300:1313</code></td></tr>
+<tr><td>4</td><td><code>RET</code></td><td>vuelve a <code>5300:A0BE</code></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 6</h5>
+<p>Realizar un programa en lenguaje ensamblador, que sume dos vectores de 5 (cinco) números NATURALES de 16 bits. Uno se encuentra en la dirección 6400, el otro se encuentra en la dirección 6500. El vector suma se encuentra en 6600. En caso de que la suma de algún elemento sea errónea, se deberá interrumpir la operación y guardar el Código de error FFFFh en la dirección AAAA.<br>Usar etiquetas para describir las direcciones de salto.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<pre><code>        MOV CX,0005   ; cuántos elementos
+        MOV SI,6400   ; primer vector
+        MOV DI,6500   ; segundo vector
+        MOV BX,6600   ; vector suma
+SUMA:   MOV AX,[SI]
+        ADD AX,[DI]
+        JC ERROR      ; ¿la suma dio mal?
+        MOV [BX],AX   ; guarda el resultado
+        ADD SI,0002   ; 2 bytes por elemento
+        ADD DI,0002
+        ADD BX,0002
+        DEC CX
+        JNZ SUMA
+        INT 20        ; fin normal
+ERROR:  MOV AX,FFFF   ; código de error
+        MOV [AAAA],AX
+        INT 20        ; corta acá</code></pre>
+<p>NATURALES de 16 bits: se suma en <code>AX</code>, se avanza de a 2 y el error es el <b>carry</b>. El parcial resuelto de referencia (nota 10), después del error, volvía al lazo y seguía sumando; la consigna pide interrumpir, así que acá el programa termina.</p>
+</div>
+</details>
+<p class="fuente">Fuente: «Segundo Parcial de Arquitectura de Computadoras (SI - 11)» y «Recuperatorio Segundo Parcial - Arquitectura de Computadoras II» (carpeta finales/).</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-IV</h4>
+<p><span class="tag">T10</span> 14/10, sin año</p>
+<p>Dado el siguiente estado de la UCP (los registros que no aparecen no son usados por el programa que se está ejecutando):</p>
+<p><code>AX=789A, IP=A0BB, RE=7506, SP=4678, CS=5000, DS=5000, SS=AA00</code></p>
+<h5>Punto 1</h5>
+<p>Si la siguiente instrucción a ejecutar es <code>CALL 1310</code> que ocupa 3 bytes, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>1.a</b> Mediante las componentes XXXX:YYYY de la memoria, en qué dirección de memoria está la instrucción <code>CALL 1310</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscar esa instrucción.</li>
+<li><b>1.b</b> Qué movimientos de información ocurren durante la ejecución de <code>CALL 1310</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>1.c</b> Cómo queda la pila luego de la ejecución de <code>CALL 1310</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>1.a</b> <code>CALL 1310</code> está en <code>5000:A0BB</code> (CS:IP). En el bus de direcciones aparece <b><code>5A0BBh</code></b>.</p>
+<pre><code>  50000
++  A0BB
+-------
+  5A0BB</code></pre>
+<p><b>1.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 4678 − 2</td><td>SP = 4676</td></tr>
+<tr><td>[SP] ← IP</td><td>[4676] ← A0BE</td><td>[4676] = A0BE</td></tr>
+<tr><td>IP ← XXXX</td><td>IP ← 1310</td><td>IP = 1310</td></tr>
+</table></div>
+<p>El IP que se guarda es el de la instrucción siguiente: A0BB + 3 = A0BE.</p>
+<p><b>1.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AA00:4676</code></td><td><code>BE</code></td><td>IP de retorno A0BE (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AA00:4677</code></td><td><code>A0</code></td><td>IP de retorno A0BE (parte alta)</td></tr>
+<tr><td><code>AA00:4678</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 2</h5>
+<p>Si la subrutina empieza con <code>PUSH AX</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>2.a</b> Mediante las componentes XXXX:YYYY, donde se encuentra la instrucción <code>PUSH AX</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscarse la instrucción <code>PUSH AX</code>.</li>
+<li><b>2.b</b> Qué movimientos de información ocurren durante la ejecución de <code>PUSH AX</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>2.c</b> Cómo queda la pila luego de la ejecución de <code>PUSH AX</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>2.a</b> <code>PUSH AX</code> está en <code>5000:1310</code>. En el bus aparece <b><code>51310h</code></b>.</p>
+<pre><code>  50000
++  1310
+-------
+  51310</code></pre>
+<p><b>2.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 4676 − 2</td><td>SP = 4674</td></tr>
+<tr><td>[SP] ← AX</td><td>[4674] ← 789A</td><td>[4674] = 789A</td></tr>
+</table></div>
+<p>AX no cambia (sigue en 789A).</p>
+<p><b>2.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AA00:4674</code></td><td><code>9A</code></td><td>AX = 789A (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AA00:4675</code></td><td><code>78</code></td><td>AX = 789A (parte alta)</td></tr>
+<tr><td><code>AA00:4676</code></td><td><code>BE</code></td><td>IP de retorno A0BE (parte baja)</td></tr>
+<tr><td><code>AA00:4677</code></td><td><code>A0</code></td><td>IP de retorno A0BE (parte alta)</td></tr>
+<tr><td><code>AA00:4678</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 3</h5>
+<p>Si a <code>PUSH AX</code> (de un byte de longitud) sigue la instrucción <code>INT 62</code> (de dos bytes de longitud), cuyo vector de interrupciones contiene las componentes <code>CS=8000</code> e <code>IP=5942</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>3.a</b> Mediante las componentes XXXX:YYYY, en que posición de memoria se encuentra <code>INT 62</code> y cómo aparecerá la misma en el bus de direcciones.</li>
+<li><b>3.b</b> Qué movimientos de información se realizan durante su ejecución para poder resguardar información en la Pila.</li>
+<li><b>3.c</b> Cómo queda la pila luego de los movimientos de información que dispara la ejecución de <code>INT 62</code>.</li>
+<li><b>3.d</b> Cuáles son las acciones que faltan realizar para concluir con la ejecución de <code>INT 62</code> en relación con el flag I y la localización de la subrutina del SO que atiende <code>INT 62</code>. Describir la ubicación del vector de interrupción dentro de la Tabla de vectores.</li>
+<li><b>3.e</b> Con qué instrucción termina esta rutina que atiende la Interrupción por software, y qué movimientos de información genera su ejecución.</li>
+<li><b>3.f</b> Cómo queda la pila cuando finaliza la ejecución de esta subrutina del SO.</li>
+<li><b>3.g</b> Se puede enmascarar este tipo de interrupciones?</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>3.a</b> <code>INT 62</code> está en <code>5000:1311</code>, un byte después del <code>PUSH AX</code>. En el bus aparece <b><code>51311h</code></b>.</p>
+<pre><code>  50000
++  1311
+-------
+  51311</code></pre>
+<p><b>3.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 4674 − 2</td><td>SP = 4672</td></tr>
+<tr><td>[SP] ← RE</td><td>[4672] ← 7506</td><td>[4672] = 7506</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 4672 − 2</td><td>SP = 4670</td></tr>
+<tr><td>[SP] ← CS</td><td>[4670] ← 5000</td><td>[4670] = 5000</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← 4670 − 2</td><td>SP = 466E</td></tr>
+<tr><td>[SP] ← IP</td><td>[466E] ← 1313</td><td>[466E] = 1313</td></tr>
+</table></div>
+<p>Se guarda el IP siguiente (1311 + 2 = 1313) y el CS actual, no los del vector.</p>
+<p><b>3.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AA00:466E</code></td><td><code>13</code></td><td>IP de retorno 1313 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AA00:466F</code></td><td><code>13</code></td><td>IP de retorno 1313 (parte alta)</td></tr>
+<tr><td><code>AA00:4670</code></td><td><code>00</code></td><td>CS = 5000 (parte baja)</td></tr>
+<tr><td><code>AA00:4671</code></td><td><code>50</code></td><td>CS = 5000 (parte alta)</td></tr>
+<tr><td><code>AA00:4672</code></td><td><code>06</code></td><td>RE = 7506 (parte baja)</td></tr>
+<tr><td><code>AA00:4673</code></td><td><code>75</code></td><td>RE = 7506 (parte alta)</td></tr>
+<tr><td><code>AA00:4674</code></td><td><code>9A</code></td><td>AX = 789A (parte baja)</td></tr>
+<tr><td><code>AA00:4675</code></td><td><code>78</code></td><td>AX = 789A (parte alta)</td></tr>
+<tr><td><code>AA00:4676</code></td><td><code>BE</code></td><td>IP de retorno A0BE (parte baja)</td></tr>
+<tr><td><code>AA00:4677</code></td><td><code>A0</code></td><td>IP de retorno A0BE (parte alta)</td></tr>
+<tr><td><code>AA00:4678</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.d</b> Falta cargar IP y CS desde la tabla de vectores y deshabilitar el flag I.</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [xx × 4]</td><td>IP ← [0188]</td><td>IP = 5942</td></tr>
+<tr><td>CS ← [xx × 4 + 2]</td><td>CS ← [018A]</td><td>CS = 8000</td></tr>
+<tr><td>DI ← Flag I</td><td>Disable Interrupt</td><td>I = 0</td></tr>
+</table></div>
+<p><b>Ubicación del vector</b>: la tabla arranca en <code>0000:0000</code> y cada vector ocupa 4 posiciones. 62h = <code>0110 0010</code>; multiplicar por 4 es agregarle dos ceros: <b>188h</b>.</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>Dirección</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>0000:0188</code></td><td><code>42</code></td><td>IP (parte baja)</td></tr>
+<tr><td><code>0000:0189</code></td><td><code>59</code></td><td>IP (parte alta)</td></tr>
+<tr><td><code>0000:018A</code></td><td><code>00</code></td><td>CS (parte baja)</td></tr>
+<tr><td><code>0000:018B</code></td><td><code>80</code></td><td>CS (parte alta)</td></tr>
+</table></div>
+<p><b>3.e</b> Termina con <code>IRET</code>:</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [466E]</td><td>IP = 1313</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 466E + 2</td><td>SP = 4670</td></tr>
+<tr><td>CS ← [SP]</td><td>CS ← [4670]</td><td>CS = 5000</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 4670 + 2</td><td>SP = 4672</td></tr>
+<tr><td>RE ← [SP]</td><td>RE ← [4672]</td><td>RE = 7506</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 4672 + 2</td><td>SP = 4674</td></tr>
+<tr><td>EI ← Flag I</td><td>Enable Interrupt</td><td>I = 1</td></tr>
+</table></div>
+<p>Al recuperar el RE, los flags (incluido I) vuelven a como estaban antes del <code>INT</code>.</p>
+<p><b>3.f</b> La pila queda como antes del <code>INT</code>:</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AA00:4674</code></td><td><code>9A</code></td><td>AX = 789A (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AA00:4675</code></td><td><code>78</code></td><td>AX = 789A (parte alta)</td></tr>
+<tr><td><code>AA00:4676</code></td><td><code>BE</code></td><td>IP de retorno A0BE (parte baja)</td></tr>
+<tr><td><code>AA00:4677</code></td><td><code>A0</code></td><td>IP de retorno A0BE (parte alta)</td></tr>
+<tr><td><code>AA00:4678</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.g</b> <b>No.</b> El flag I solo inhibe las interrupciones por hardware que llegan por INTR; <code>INT</code> es una instrucción del programa y se ejecuta siempre.</p>
+</div>
+</details>
+<h5>Punto 4</h5>
+<p>Puesto que la subrutina empezó con <code>PUSH AX</code> e <code>INT 62</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>4.a</b> Con qué instrucciones debe terminar.</li>
+<li><b>4.b</b> Qué movimientos ocurren cuando se ejecuta cada una, y cómo queda la pila luego de cada ejecución.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>4.a</b> Con <code>POP AX</code> y después <code>RET</code>. Se saca en el orden inverso al que se guardó. (El <code>IRET</code> es de la rutina del SO, no de esta subrutina.)</p>
+<p><b>4.b</b> <code>POP AX</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>AX ← [SP]</td><td>AX ← [4674]</td><td>AX = 789A</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 4674 + 2</td><td>SP = 4676</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AA00:4676</code></td><td><code>BE</code></td><td>IP de retorno A0BE (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>AA00:4677</code></td><td><code>A0</code></td><td>IP de retorno A0BE (parte alta)</td></tr>
+<tr><td><code>AA00:4678</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><code>RET</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [4676]</td><td>IP = A0BE</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← 4676 + 2</td><td>SP = 4678</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>AA00:4678</code></td><td>—</td><td>cima anterior ← <b>SP</b></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 5</h5>
+<p>Realizar un esquema de la memoria, graficando el proceso llevado a cabo entre los Puntos 1 y 4 de este examen, arrancando en la posición de memoria donde se encuentra el llamado a subrutina del Punto 1, y mostrando qué recorrido realiza el procesador buscando instrucciones en la memoria, hasta volver a ese mismo punto.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 356 334" role="img" aria-label="Memoria con el programa principal, la subrutina y la rutina de INT 62, y los cuatro saltos numerados" style="display:block;margin:0 auto;width:100%;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Memoria con el programa principal, la subrutina y la rutina de INT 62, y los cuatro saltos numerados</title><text x="92" y="18" font-size="11" style="fill:var(--muted)">Subrutina · físico 51310</text><rect x="92" y="22" width="150" height="118" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="41" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">5000:1310</text><text x="104" y="41" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">PUSH AX</text><text x="84" y="63" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">1311</text><text x="104" y="63" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 62</text><text x="84" y="85" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">1313</text><text x="104" y="85" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="107" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="107" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">POP AX</text><text x="84" y="129" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="129" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">RET</text><text x="92" y="164" font-size="11" style="fill:var(--muted)">Programa principal · físico 5A0BB</text><rect x="92" y="168" width="150" height="74" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="187" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">5000:A0BB</text><text x="104" y="187" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">CALL 1310</text><text x="84" y="209" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">A0BE</text><text x="104" y="209" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="231" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="231" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 20</text><text x="92" y="266" font-size="11" style="fill:var(--muted)">Rutina del SO (INT 62) · físico 85942</text><rect x="92" y="270" width="150" height="52" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="289" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">8000:5942</text><text x="104" y="289" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="311" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="311" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">IRET</text><path d="M242,183 H266 V37 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,37 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="266" cy="110" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="266" y="114" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">1</text><path d="M242,59 H292 V285 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,285 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="292" cy="172" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="292" y="176" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">2</text><path d="M242,307 H318 V81 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,81 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="318" cy="194" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="318" y="198" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">3</text><path d="M242,125 H344 V205 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,205 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="344" cy="165" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="344" y="169" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">4</text></svg></div></figure>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Salto</th><th>Instrucción</th><th>De → a</th></tr>
+<tr><td>1</td><td><code>CALL 1310</code></td><td><code>5000:A0BB</code> → <code>5000:1310</code></td></tr>
+<tr><td>2</td><td><code>INT 62</code></td><td><code>5000:1311</code> → <code>8000:5942</code></td></tr>
+<tr><td>3</td><td><code>IRET</code></td><td>vuelve a <code>5000:1313</code></td></tr>
+<tr><td>4</td><td><code>RET</code></td><td>vuelve a <code>5000:A0BE</code></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 6</h5>
+<p>Realizar un programa en lenguaje ensamblador, que tome como dato un vector de 5 (cinco) números NATURALES de 16 bits. El vector dato inicia en (6660). A cada elemento se le debe sumar (1000), para formar un vector resultado que se guarda a partir de la dirección (7600). En caso de que la operación sea errónea, se deberá interrumpir la operación y guardar el Código de error FFFF en la dirección CC00.<br>Usar etiquetas para designar los saltos.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<pre><code>        MOV CX,0005   ; cuántos elementos
+        MOV SI,6660   ; vector dato
+        MOV DI,7600   ; vector resultado
+SUMA:   MOV AX,[SI]
+        ADD AX,[1000] ; dato de la 1000
+        JC ERROR      ; naturales: carry
+        MOV [DI],AX
+        ADD SI,0002   ; 2 bytes por elemento
+        ADD DI,0002
+        DEC CX
+        JNZ SUMA
+        INT 20        ; fin normal
+ERROR:  MOV AX,FFFF   ; código de error
+        MOV [CC00],AX
+        INT 20        ; corta acá</code></pre>
+<p>La consigna dice «sumar (1000)» y usa los paréntesis igual que en las direcciones (6660) y (7600), así que se toma como <b>el dato que está en la dirección 1000</b>. Si se refiere al número 1000h, la línea es <code>ADD AX,1000</code>.</p>
+</div>
+</details>
+<p class="fuente">Fuente: «Examen Parcial 2 de Arquitectura de Computadoras II - Arqui 2» (carpeta finales/).</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-V</h4>
+<p>modelo de parcial</p>
+<p>Dado el siguiente estado de la UCP (los registros que no aparecen no son usados por el programa que se está ejecutando):</p>
+<p><code>AX=1234 IP=2300 RE=7223 SI=4000 DI=3500 SP=A500 CS=DS=4000 SS=8100</code></p>
+<h5>Punto 1</h5>
+<p>Si la siguiente instrucción a ejecutar es <code>CALL 4722</code> que ocupa 3 bytes, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>1.a</b> Mediante las componentes XXXX:YYYY de la memoria, en qué dirección de memoria está la instrucción <code>CALL 4722</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscar esa instrucción.</li>
+<li><b>1.b</b> Qué movimientos de información ocurren durante la ejecución de <code>CALL 4722</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>1.c</b> Cómo queda la pila luego de la ejecución de <code>CALL 4722</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>1.a</b> <code>CALL 4722</code> está en <code>4000:2300</code> (CS:IP). En el bus de direcciones aparece <b><code>42300h</code></b>.</p>
+<pre><code>  40000
++  2300
+-------
+  42300</code></pre>
+<p><b>1.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← A500 − 2</td><td>SP = A4FE</td></tr>
+<tr><td>[SP] ← IP</td><td>[A4FE] ← 2303</td><td>[A4FE] = 2303</td></tr>
+<tr><td>IP ← XXXX</td><td>IP ← 4722</td><td>IP = 4722</td></tr>
+</table></div>
+<p>El IP que se guarda es el de la instrucción siguiente: 2300 + 3 = 2303.</p>
+<p><b>1.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>8100:A4FE</code></td><td><code>03</code></td><td>IP de retorno 2303 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>8100:A4FF</code></td><td><code>23</code></td><td>IP de retorno 2303 (parte alta)</td></tr>
+<tr><td><code>8100:A500</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 2</h5>
+<p>Si la subrutina empieza con <code>PUSH AX</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>2.a</b> Mediante las componentes XXXX:YYYY, donde se encuentra la instrucción <code>PUSH AX</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscarse la instrucción <code>PUSH AX</code>.</li>
+<li><b>2.b</b> Qué movimientos de información ocurren durante la ejecución de <code>PUSH AX</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>2.c</b> Cómo queda la pila luego de la ejecución de <code>PUSH AX</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>2.a</b> <code>PUSH AX</code> está en <code>4000:4722</code>. En el bus aparece <b><code>44722h</code></b>.</p>
+<pre><code>  40000
++  4722
+-------
+  44722</code></pre>
+<p><b>2.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← A4FE − 2</td><td>SP = A4FC</td></tr>
+<tr><td>[SP] ← AX</td><td>[A4FC] ← 1234</td><td>[A4FC] = 1234</td></tr>
+</table></div>
+<p>AX no cambia (sigue en 1234).</p>
+<p><b>2.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>8100:A4FC</code></td><td><code>34</code></td><td>AX = 1234 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>8100:A4FD</code></td><td><code>12</code></td><td>AX = 1234 (parte alta)</td></tr>
+<tr><td><code>8100:A4FE</code></td><td><code>03</code></td><td>IP de retorno 2303 (parte baja)</td></tr>
+<tr><td><code>8100:A4FF</code></td><td><code>23</code></td><td>IP de retorno 2303 (parte alta)</td></tr>
+<tr><td><code>8100:A500</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 3</h5>
+<p>Si a <code>PUSH AX</code> (de un byte de longitud) sigue la instrucción <code>INT 63</code> (de dos bytes de longitud), cuyo vector de interrupciones contiene las componentes <code>CS=1500</code> e <code>IP=2345</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>3.a</b> Mediante las componentes XXXX:YYYY, en que posición de memoria se encuentra <code>INT 63</code> y cómo aparecerá la misma en el bus de direcciones.</li>
+<li><b>3.b</b> Qué movimientos de información se realizan durante su ejecución para poder resguardar información en la Pila.</li>
+<li><b>3.c</b> Cómo queda la pila luego de los movimientos de información que dispara la ejecución de <code>INT 63</code>.</li>
+<li><b>3.d</b> Cuáles son las acciones que faltan realizar para concluir con la ejecución de <code>INT 63</code> en relación con el flag I y la localización de la subrutina del SO que atiende <code>INT 63</code>. Describir la ubicación del vector de interrupción dentro de la Tabla de vectores.</li>
+<li><b>3.e</b> Con qué instrucción termina esta rutina que atiende la Interrupción por software, y qué movimientos de información genera su ejecución.</li>
+<li><b>3.f</b> Cómo queda la pila cuando finaliza la ejecución de esta subrutina del SO.</li>
+<li><b>3.g</b> Se puede enmascarar este tipo de interrupciones?</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>3.a</b> <code>INT 63</code> está en <code>4000:4723</code>, un byte después del <code>PUSH AX</code>. En el bus aparece <b><code>44723h</code></b>.</p>
+<pre><code>  40000
++  4723
+-------
+  44723</code></pre>
+<p><b>3.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← A4FC − 2</td><td>SP = A4FA</td></tr>
+<tr><td>[SP] ← RE</td><td>[A4FA] ← 7223</td><td>[A4FA] = 7223</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← A4FA − 2</td><td>SP = A4F8</td></tr>
+<tr><td>[SP] ← CS</td><td>[A4F8] ← 4000</td><td>[A4F8] = 4000</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← A4F8 − 2</td><td>SP = A4F6</td></tr>
+<tr><td>[SP] ← IP</td><td>[A4F6] ← 4725</td><td>[A4F6] = 4725</td></tr>
+</table></div>
+<p>Se guarda el IP siguiente (4723 + 2 = 4725) y el CS actual, no los del vector.</p>
+<p><b>3.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>8100:A4F6</code></td><td><code>25</code></td><td>IP de retorno 4725 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>8100:A4F7</code></td><td><code>47</code></td><td>IP de retorno 4725 (parte alta)</td></tr>
+<tr><td><code>8100:A4F8</code></td><td><code>00</code></td><td>CS = 4000 (parte baja)</td></tr>
+<tr><td><code>8100:A4F9</code></td><td><code>40</code></td><td>CS = 4000 (parte alta)</td></tr>
+<tr><td><code>8100:A4FA</code></td><td><code>23</code></td><td>RE = 7223 (parte baja)</td></tr>
+<tr><td><code>8100:A4FB</code></td><td><code>72</code></td><td>RE = 7223 (parte alta)</td></tr>
+<tr><td><code>8100:A4FC</code></td><td><code>34</code></td><td>AX = 1234 (parte baja)</td></tr>
+<tr><td><code>8100:A4FD</code></td><td><code>12</code></td><td>AX = 1234 (parte alta)</td></tr>
+<tr><td><code>8100:A4FE</code></td><td><code>03</code></td><td>IP de retorno 2303 (parte baja)</td></tr>
+<tr><td><code>8100:A4FF</code></td><td><code>23</code></td><td>IP de retorno 2303 (parte alta)</td></tr>
+<tr><td><code>8100:A500</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.d</b> Falta cargar IP y CS desde la tabla de vectores y deshabilitar el flag I.</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [xx × 4]</td><td>IP ← [018C]</td><td>IP = 2345</td></tr>
+<tr><td>CS ← [xx × 4 + 2]</td><td>CS ← [018E]</td><td>CS = 1500</td></tr>
+<tr><td>DI ← Flag I</td><td>Disable Interrupt</td><td>I = 0</td></tr>
+</table></div>
+<p><b>Ubicación del vector</b>: la tabla arranca en <code>0000:0000</code> y cada vector ocupa 4 posiciones. 63h = <code>0110 0011</code>; multiplicar por 4 es agregarle dos ceros: <b>18Ch</b>.</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>Dirección</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>0000:018C</code></td><td><code>45</code></td><td>IP (parte baja)</td></tr>
+<tr><td><code>0000:018D</code></td><td><code>23</code></td><td>IP (parte alta)</td></tr>
+<tr><td><code>0000:018E</code></td><td><code>00</code></td><td>CS (parte baja)</td></tr>
+<tr><td><code>0000:018F</code></td><td><code>15</code></td><td>CS (parte alta)</td></tr>
+</table></div>
+<p><b>3.e</b> Termina con <code>IRET</code>:</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [A4F6]</td><td>IP = 4725</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← A4F6 + 2</td><td>SP = A4F8</td></tr>
+<tr><td>CS ← [SP]</td><td>CS ← [A4F8]</td><td>CS = 4000</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← A4F8 + 2</td><td>SP = A4FA</td></tr>
+<tr><td>RE ← [SP]</td><td>RE ← [A4FA]</td><td>RE = 7223</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← A4FA + 2</td><td>SP = A4FC</td></tr>
+<tr><td>EI ← Flag I</td><td>Enable Interrupt</td><td>I = 1</td></tr>
+</table></div>
+<p>Al recuperar el RE, los flags (incluido I) vuelven a como estaban antes del <code>INT</code>.</p>
+<p><b>3.f</b> La pila queda como antes del <code>INT</code>:</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>8100:A4FC</code></td><td><code>34</code></td><td>AX = 1234 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>8100:A4FD</code></td><td><code>12</code></td><td>AX = 1234 (parte alta)</td></tr>
+<tr><td><code>8100:A4FE</code></td><td><code>03</code></td><td>IP de retorno 2303 (parte baja)</td></tr>
+<tr><td><code>8100:A4FF</code></td><td><code>23</code></td><td>IP de retorno 2303 (parte alta)</td></tr>
+<tr><td><code>8100:A500</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.g</b> <b>No.</b> El flag I solo inhibe las interrupciones por hardware que llegan por INTR; <code>INT</code> es una instrucción del programa y se ejecuta siempre.</p>
+</div>
+</details>
+<h5>Punto 4</h5>
+<p>Puesto que la subrutina empezó con <code>PUSH AX</code> e <code>INT 63</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>4.a</b> Con qué instrucciones debe terminar.</li>
+<li><b>4.b</b> Qué movimientos ocurren cuando se ejecuta cada una, y cómo queda la pila luego de cada ejecución.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>4.a</b> Con <code>POP AX</code> y después <code>RET</code>. Se saca en el orden inverso al que se guardó. (El <code>IRET</code> es de la rutina del SO, no de esta subrutina.)</p>
+<p><b>4.b</b> <code>POP AX</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>AX ← [SP]</td><td>AX ← [A4FC]</td><td>AX = 1234</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← A4FC + 2</td><td>SP = A4FE</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>8100:A4FE</code></td><td><code>03</code></td><td>IP de retorno 2303 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>8100:A4FF</code></td><td><code>23</code></td><td>IP de retorno 2303 (parte alta)</td></tr>
+<tr><td><code>8100:A500</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><code>RET</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [A4FE]</td><td>IP = 2303</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← A4FE + 2</td><td>SP = A500</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>8100:A500</code></td><td>—</td><td>cima anterior ← <b>SP</b></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 5</h5>
+<p>Realizar un esquema de la memoria, graficando el proceso llevado a cabo entre los Puntos 1 y 4 de este examen, arrancando en la posición de memoria donde se encuentra el llamado a subrutina del Punto 1, y mostrando qué recorrido realiza el procesador buscando instrucciones en la memoria, hasta volver a ese mismo punto.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 356 334" role="img" aria-label="Memoria con el programa principal, la subrutina y la rutina de INT 63, y los cuatro saltos numerados" style="display:block;margin:0 auto;width:100%;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Memoria con el programa principal, la subrutina y la rutina de INT 63, y los cuatro saltos numerados</title><text x="92" y="18" font-size="11" style="fill:var(--muted)">Rutina del SO (INT 63) · físico 17345</text><rect x="92" y="22" width="150" height="52" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="41" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">1500:2345</text><text x="104" y="41" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="63" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="63" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">IRET</text><text x="92" y="98" font-size="11" style="fill:var(--muted)">Programa principal · físico 42300</text><rect x="92" y="102" width="150" height="74" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="121" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">4000:2300</text><text x="104" y="121" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">CALL 4722</text><text x="84" y="143" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">2303</text><text x="104" y="143" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="165" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="165" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 20</text><text x="92" y="200" font-size="11" style="fill:var(--muted)">Subrutina · físico 44722</text><rect x="92" y="204" width="150" height="118" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="223" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">4000:4722</text><text x="104" y="223" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">PUSH AX</text><text x="84" y="245" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">4723</text><text x="104" y="245" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 63</text><text x="84" y="267" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">4725</text><text x="104" y="267" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="289" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="289" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">POP AX</text><text x="84" y="311" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="311" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">RET</text><path d="M242,117 H266 V219 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,219 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="266" cy="168" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="266" y="172" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">1</text><path d="M242,241 H292 V37 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,37 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="292" cy="139" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="292" y="143" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">2</text><path d="M242,59 H318 V263 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,263 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="318" cy="161" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="318" y="165" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">3</text><path d="M242,307 H344 V139 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,139 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="344" cy="223" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="344" y="227" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">4</text></svg></div></figure>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Salto</th><th>Instrucción</th><th>De → a</th></tr>
+<tr><td>1</td><td><code>CALL 4722</code></td><td><code>4000:2300</code> → <code>4000:4722</code></td></tr>
+<tr><td>2</td><td><code>INT 63</code></td><td><code>4000:4723</code> → <code>1500:2345</code></td></tr>
+<tr><td>3</td><td><code>IRET</code></td><td>vuelve a <code>4000:4725</code></td></tr>
+<tr><td>4</td><td><code>RET</code></td><td>vuelve a <code>4000:2303</code></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 6</h5>
+<p>Realizar un programa en lenguaje ensamblador, que tome como dato un vector de números ENTEROS de 16 bits cuya longitud (cantidad de elementos) es cinco. El vector dato inicia en 1200. A cada elemento se le deben sumar 1000h, para formar un vector resultado que se guarda a partir de la dirección 2200. En caso de que la operación sea errónea, se deberá reemplazar el resultado por 8000h.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<pre><code>        MOV CX,0005   ; cuántos elementos
+        MOV SI,1200   ; vector dato
+        MOV DI,2200   ; vector resultado
+LAZO:   MOV AX,[SI]
+        ADD AX,1000   ; dato inmediato
+        JNO GUARDA    ; enteros: overflow
+        MOV AX,8000   ; reemplazo
+GUARDA: MOV [DI],AX
+        ADD SI,0002   ; 2 bytes por elemento
+        ADD DI,0002
+        DEC CX
+        JNZ LAZO
+        INT 20</code></pre>
+<p>ENTEROS de 16 bits: el error es el <b>overflow</b>. Acá no se interrumpe: la consigna pide reemplazar ese resultado y el lazo sigue.</p>
+</div>
+</details>
+<p class="fuente">Fuente: «Modelo Segundo Parcial UAI - Ejercicio sobre Memoria y Subrutinas» (carpeta finales/).</p>
+</article>
+<article class="tema">
+<h4>Ejemplo-VI</h4>
+<p>modelo de parcial</p>
+<p>Dado el siguiente estado de la UCP (los registros que no aparecen no son usados por el programa que se está ejecutando):</p>
+<p><code>AX=2345 IP=3200 RE=5700 SI=4400 DI=4500 SP=b520 CS=DS=6500 SS=5000</code></p>
+<h5>Punto 1</h5>
+<p>Si la siguiente instrucción a ejecutar es <code>CALL 3455</code> que ocupa 3 bytes, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>1.a</b> Mediante las componentes XXXX:YYYY de la memoria, en qué dirección de memoria está la instrucción <code>CALL 3455</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscar esa instrucción.</li>
+<li><b>1.b</b> Qué movimientos de información ocurren durante la ejecución de <code>CALL 3455</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>1.c</b> Cómo queda la pila luego de la ejecución de <code>CALL 3455</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>1.a</b> <code>CALL 3455</code> está en <code>6500:3200</code> (CS:IP). En el bus de direcciones aparece <b><code>68200h</code></b>.</p>
+<pre><code>  65000
++  3200
+-------
+  68200</code></pre>
+<p><b>1.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← B520 − 2</td><td>SP = B51E</td></tr>
+<tr><td>[SP] ← IP</td><td>[B51E] ← 3203</td><td>[B51E] = 3203</td></tr>
+<tr><td>IP ← XXXX</td><td>IP ← 3455</td><td>IP = 3455</td></tr>
+</table></div>
+<p>El IP que se guarda es el de la instrucción siguiente: 3200 + 3 = 3203.</p>
+<p><b>1.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>5000:B51E</code></td><td><code>03</code></td><td>IP de retorno 3203 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>5000:B51F</code></td><td><code>32</code></td><td>IP de retorno 3203 (parte alta)</td></tr>
+<tr><td><code>5000:B520</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 2</h5>
+<p>Si la subrutina empieza con <code>PUSH AX</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>2.a</b> Mediante las componentes XXXX:YYYY, donde se encuentra la instrucción <code>PUSH AX</code> y cuál es la dirección que aparecerá en el bus de direcciones al buscarse la instrucción <code>PUSH AX</code>.</li>
+<li><b>2.b</b> Qué movimientos de información ocurren durante la ejecución de <code>PUSH AX</code> y con qué valores quedan los registros involucrados.</li>
+<li><b>2.c</b> Cómo queda la pila luego de la ejecución de <code>PUSH AX</code>.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>2.a</b> <code>PUSH AX</code> está en <code>6500:3455</code>. En el bus aparece <b><code>68455h</code></b>.</p>
+<pre><code>  65000
++  3455
+-------
+  68455</code></pre>
+<p><b>2.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← B51E − 2</td><td>SP = B51C</td></tr>
+<tr><td>[SP] ← AX</td><td>[B51C] ← 2345</td><td>[B51C] = 2345</td></tr>
+</table></div>
+<p>AX no cambia (sigue en 2345).</p>
+<p><b>2.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>5000:B51C</code></td><td><code>45</code></td><td>AX = 2345 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>5000:B51D</code></td><td><code>23</code></td><td>AX = 2345 (parte alta)</td></tr>
+<tr><td><code>5000:B51E</code></td><td><code>03</code></td><td>IP de retorno 3203 (parte baja)</td></tr>
+<tr><td><code>5000:B51F</code></td><td><code>32</code></td><td>IP de retorno 3203 (parte alta)</td></tr>
+<tr><td><code>5000:B520</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 3</h5>
+<p>Si a <code>PUSH AX</code> (de un byte de longitud) sigue la instrucción <code>INT 75</code> (de dos bytes de longitud), cuyo vector de interrupciones contiene las componentes <code>CS=1000</code> e <code>IP=1234</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>3.a</b> Mediante las componentes XXXX:YYYY, en que posición de memoria se encuentra <code>INT 75</code> y cómo aparecerá la misma en el bus de direcciones.</li>
+<li><b>3.b</b> Qué movimientos de información se realizan durante su ejecución para poder resguardar información en la Pila.</li>
+<li><b>3.c</b> Cómo queda la pila luego de los movimientos de información que dispara la ejecución de <code>INT 75</code>.</li>
+<li><b>3.d</b> Cuáles son las acciones que faltan realizar para concluir con la ejecución de <code>INT 75</code> en relación con el flag I y la localización de la subrutina del SO que atiende <code>INT 75</code>. Describir la ubicación del vector de interrupción dentro de la Tabla de vectores.</li>
+<li><b>3.e</b> Con qué instrucción termina esta rutina que atiende la Interrupción por software, y qué movimientos de información genera su ejecución.</li>
+<li><b>3.f</b> Cómo queda la pila cuando finaliza la ejecución de esta subrutina del SO.</li>
+<li><b>3.g</b> Se puede enmascarar este tipo de interrupciones?</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>3.a</b> <code>INT 75</code> está en <code>6500:3456</code>, un byte después del <code>PUSH AX</code>. En el bus aparece <b><code>68456h</code></b>.</p>
+<pre><code>  65000
++  3456
+-------
+  68456</code></pre>
+<p><b>3.b</b></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← B51C − 2</td><td>SP = B51A</td></tr>
+<tr><td>[SP] ← RE</td><td>[B51A] ← 5700</td><td>[B51A] = 5700</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← B51A − 2</td><td>SP = B518</td></tr>
+<tr><td>[SP] ← CS</td><td>[B518] ← 6500</td><td>[B518] = 6500</td></tr>
+<tr><td>SP ← SP − 2</td><td>SP ← B518 − 2</td><td>SP = B516</td></tr>
+<tr><td>[SP] ← IP</td><td>[B516] ← 3458</td><td>[B516] = 3458</td></tr>
+</table></div>
+<p>Se guarda el IP siguiente (3456 + 2 = 3458) y el CS actual, no los del vector.</p>
+<p><b>3.c</b></p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>5000:B516</code></td><td><code>58</code></td><td>IP de retorno 3458 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>5000:B517</code></td><td><code>34</code></td><td>IP de retorno 3458 (parte alta)</td></tr>
+<tr><td><code>5000:B518</code></td><td><code>00</code></td><td>CS = 6500 (parte baja)</td></tr>
+<tr><td><code>5000:B519</code></td><td><code>65</code></td><td>CS = 6500 (parte alta)</td></tr>
+<tr><td><code>5000:B51A</code></td><td><code>00</code></td><td>RE = 5700 (parte baja)</td></tr>
+<tr><td><code>5000:B51B</code></td><td><code>57</code></td><td>RE = 5700 (parte alta)</td></tr>
+<tr><td><code>5000:B51C</code></td><td><code>45</code></td><td>AX = 2345 (parte baja)</td></tr>
+<tr><td><code>5000:B51D</code></td><td><code>23</code></td><td>AX = 2345 (parte alta)</td></tr>
+<tr><td><code>5000:B51E</code></td><td><code>03</code></td><td>IP de retorno 3203 (parte baja)</td></tr>
+<tr><td><code>5000:B51F</code></td><td><code>32</code></td><td>IP de retorno 3203 (parte alta)</td></tr>
+<tr><td><code>5000:B520</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.d</b> Falta cargar IP y CS desde la tabla de vectores y deshabilitar el flag I.</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [xx × 4]</td><td>IP ← [01D4]</td><td>IP = 1234</td></tr>
+<tr><td>CS ← [xx × 4 + 2]</td><td>CS ← [01D6]</td><td>CS = 1000</td></tr>
+<tr><td>DI ← Flag I</td><td>Disable Interrupt</td><td>I = 0</td></tr>
+</table></div>
+<p><b>Ubicación del vector</b>: la tabla arranca en <code>0000:0000</code> y cada vector ocupa 4 posiciones. 75h = <code>0111 0101</code>; multiplicar por 4 es agregarle dos ceros: <b>1D4h</b>.</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>Dirección</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>0000:01D4</code></td><td><code>34</code></td><td>IP (parte baja)</td></tr>
+<tr><td><code>0000:01D5</code></td><td><code>12</code></td><td>IP (parte alta)</td></tr>
+<tr><td><code>0000:01D6</code></td><td><code>00</code></td><td>CS (parte baja)</td></tr>
+<tr><td><code>0000:01D7</code></td><td><code>10</code></td><td>CS (parte alta)</td></tr>
+</table></div>
+<p><b>3.e</b> Termina con <code>IRET</code>:</p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [B516]</td><td>IP = 3458</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← B516 + 2</td><td>SP = B518</td></tr>
+<tr><td>CS ← [SP]</td><td>CS ← [B518]</td><td>CS = 6500</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← B518 + 2</td><td>SP = B51A</td></tr>
+<tr><td>RE ← [SP]</td><td>RE ← [B51A]</td><td>RE = 5700</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← B51A + 2</td><td>SP = B51C</td></tr>
+<tr><td>EI ← Flag I</td><td>Enable Interrupt</td><td>I = 1</td></tr>
+</table></div>
+<p>Al recuperar el RE, los flags (incluido I) vuelven a como estaban antes del <code>INT</code>.</p>
+<p><b>3.f</b> La pila queda como antes del <code>INT</code>:</p>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>5000:B51C</code></td><td><code>45</code></td><td>AX = 2345 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>5000:B51D</code></td><td><code>23</code></td><td>AX = 2345 (parte alta)</td></tr>
+<tr><td><code>5000:B51E</code></td><td><code>03</code></td><td>IP de retorno 3203 (parte baja)</td></tr>
+<tr><td><code>5000:B51F</code></td><td><code>32</code></td><td>IP de retorno 3203 (parte alta)</td></tr>
+<tr><td><code>5000:B520</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><b>3.g</b> <b>No.</b> El flag I solo inhibe las interrupciones por hardware que llegan por INTR; <code>INT</code> es una instrucción del programa y se ejecuta siempre.</p>
+</div>
+</details>
+<h5>Punto 4</h5>
+<p>Puesto que la subrutina empezó con <code>PUSH AX</code> e <code>INT 75</code>, indicar:</p>
+<ul style="list-style:none;padding-left:0">
+<li><b>4.a</b> Con qué instrucciones debe terminar.</li>
+<li><b>4.b</b> Qué movimientos ocurren cuando se ejecuta cada una, y cómo queda la pila luego de cada ejecución.</li>
+</ul>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<p><b>4.a</b> Con <code>POP AX</code> y después <code>RET</code>. Se saca en el orden inverso al que se guardó. (El <code>IRET</code> es de la rutina del SO, no de esta subrutina.)</p>
+<p><b>4.b</b> <code>POP AX</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>AX ← [SP]</td><td>AX ← [B51C]</td><td>AX = 2345</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← B51C + 2</td><td>SP = B51E</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>5000:B51E</code></td><td><code>03</code></td><td>IP de retorno 3203 (parte baja) ← <b>SP</b></td></tr>
+<tr><td><code>5000:B51F</code></td><td><code>32</code></td><td>IP de retorno 3203 (parte alta)</td></tr>
+<tr><td><code>5000:B520</code></td><td>—</td><td>cima anterior</td></tr>
+</table></div>
+<p><code>RET</code></p>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Movimiento</th><th>Con los datos</th><th>Queda</th></tr>
+<tr><td>IP ← [SP]</td><td>IP ← [B51E]</td><td>IP = 3203</td></tr>
+<tr><td>SP ← SP + 2</td><td>SP ← B51E + 2</td><td>SP = B520</td></tr>
+</table></div>
+<div class="tw" style="max-width:420px"><table>
+<tr><th>SS:SP</th><th>Byte</th><th>Qué es</th></tr>
+<tr><td><code>5000:B520</code></td><td>—</td><td>cima anterior ← <b>SP</b></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 5</h5>
+<p>Realizar un esquema de la memoria, graficando el proceso llevado a cabo entre los Puntos 1 y 4 de este examen, arrancando en la posición de memoria donde se encuentra el llamado a subrutina del Punto 1, y mostrando qué recorrido realiza el procesador buscando instrucciones en la memoria, hasta volver a ese mismo punto.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<figure class="diagrama" style="margin:.8rem 0"><div class="tw" style="padding:.5rem;margin:0"><svg viewBox="0 0 356 334" role="img" aria-label="Memoria con el programa principal, la subrutina y la rutina de INT 75, y los cuatro saltos numerados" style="display:block;margin:0 auto;width:100%;max-width:430px;height:auto;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:inherit"><title>Memoria con el programa principal, la subrutina y la rutina de INT 75, y los cuatro saltos numerados</title><text x="92" y="18" font-size="11" style="fill:var(--muted)">Rutina del SO (INT 75) · físico 11234</text><rect x="92" y="22" width="150" height="52" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="41" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">1000:1234</text><text x="104" y="41" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="63" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="63" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">IRET</text><text x="92" y="98" font-size="11" style="fill:var(--muted)">Programa principal · físico 68200</text><rect x="92" y="102" width="150" height="74" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="121" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">6500:3200</text><text x="104" y="121" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">CALL 3455</text><text x="84" y="143" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">3203</text><text x="104" y="143" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="165" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="165" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 20</text><text x="92" y="200" font-size="11" style="fill:var(--muted)">Subrutina · físico 68455</text><rect x="92" y="204" width="150" height="118" rx="6" style="fill:none;stroke:currentColor;stroke-width:1.5"/><text x="84" y="223" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">6500:3455</text><text x="104" y="223" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">PUSH AX</text><text x="84" y="245" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">3456</text><text x="104" y="245" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">INT 75</text><text x="84" y="267" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">3458</text><text x="104" y="267" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">…</text><text x="84" y="289" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="289" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">POP AX</text><text x="84" y="311" text-anchor="end" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor"></text><text x="104" y="311" font-size="12" font-family="ui-monospace,monospace" style="fill:currentColor">RET</text><path d="M242,117 H266 V219 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,219 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="266" cy="168" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="266" y="172" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">1</text><path d="M242,241 H292 V37 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,37 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="292" cy="139" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="292" y="143" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">2</text><path d="M242,59 H318 V263 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,263 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="318" cy="161" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="318" y="165" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">3</text><path d="M242,307 H344 V139 H249" style="fill:none;stroke:var(--accent);stroke-width:1.6"/><path d="M242,139 l9,-4.5 v9 z" style="fill:var(--accent)"/><circle cx="344" cy="223" r="9" style="fill:var(--panel);stroke:var(--accent);stroke-width:1.5"/><text x="344" y="227" text-anchor="middle" font-size="11" font-weight="700" style="fill:currentColor">4</text></svg></div></figure>
+<div class="tw" style="max-width:520px"><table>
+<tr><th>Salto</th><th>Instrucción</th><th>De → a</th></tr>
+<tr><td>1</td><td><code>CALL 3455</code></td><td><code>6500:3200</code> → <code>6500:3455</code></td></tr>
+<tr><td>2</td><td><code>INT 75</code></td><td><code>6500:3456</code> → <code>1000:1234</code></td></tr>
+<tr><td>3</td><td><code>IRET</code></td><td>vuelve a <code>6500:3458</code></td></tr>
+<tr><td>4</td><td><code>RET</code></td><td>vuelve a <code>6500:3203</code></td></tr>
+</table></div>
+</div>
+</details>
+<h5>Punto 6</h5>
+<p>Realizar un programa en lenguaje ensamblador, que tome como dato un vector de números ENTEROS de 16 bits cuya longitud (cantidad de elementos) es cinco. El vector dato inicia en 1200. A cada elemento se le deben sumar 1000h, para formar un vector resultado que se guarda a partir de la dirección 2200. En caso de que la operación sea errónea, se deberá reemplazar el resultado por 8000h.</p>
+<details class="sol"><summary><span class="mostrar">Mostrar solución</span><span class="ocultar">Ocultar solución</span></summary>
+<div>
+<pre><code>        MOV CX,0005   ; cuántos elementos
+        MOV SI,1200   ; vector dato
+        MOV DI,2200   ; vector resultado
+LAZO:   MOV AX,[SI]
+        ADD AX,1000   ; dato inmediato
+        JNO GUARDA    ; enteros: overflow
+        MOV AX,8000   ; reemplazo
+GUARDA: MOV [DI],AX
+        ADD SI,0002   ; 2 bytes por elemento
+        ADD DI,0002
+        DEC CX
+        JNZ LAZO
+        INT 20</code></pre>
+<p>ENTEROS de 16 bits: el error es el <b>overflow</b>. Acá no se interrumpe: la consigna pide reemplazar ese resultado y el lazo sigue.</p>
+</div>
+</details>
+<p class="fuente">Fuente: «Modelo Parcial Arqui 2 - Ejercicios sobre Instrucciones en UCP» (carpeta finales/).</p>
+</article>
+</section>
+</section>

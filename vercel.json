@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "buildCommand": "mkdir -p publicar/modelo-procesador && cp resumenes/resumen.html publicar/index.html && cp resumenes/modelo-procesador/modelo-procesador.html publicar/modelo-procesador/",
+  "outputDirectory": "publicar",
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}

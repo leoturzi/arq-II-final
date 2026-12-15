@@ -1,0 +1,68 @@
+<section class="unidad" data-corto="Final">
+<h2>Cómo preparar el final</h2>
+
+<article class="tema" data-video="final-recomendaciones">
+<h4>Qué puede preguntar en el final</h4>
+<p>Para aprobar hay que poder hacer lo que dicen los <b>resultados de aprendizaje</b> de la materia. Esta es la tabla que muestra el profesor:</p>
+<div class="tw"><table>
+<thead><tr><th>Resultado</th><th>El alumno…</th><th>Semanas</th><th>Unidad</th></tr></thead>
+<tbody>
+<tr><td><b>RA1</b></td><td>Describe el funcionamiento interno del procesador para explicar la ejecución ciclo a ciclo de instrucciones en distintos modos de direccionamiento, en máquinas de estados finitos que se ajustan al modelo de Von Neumann o similares.</td><td>1 a 8</td><td>I</td></tr>
+<tr><td><b>RA2</b></td><td>Utiliza la programación en Assembler para realizar programas sencillos que incluyan llamados a subrutinas e interrupciones, en base a pautas de eficiencia en tiempo de ejecución y ocupación de memoria.</td><td>9 y 10</td><td>II</td></tr>
+<tr><td><b>RA3</b></td><td>Describe los mecanismos de interrupción por hardware y software para explicar los saltos de ejecución entre programas en los distintos modos de interacción entre aplicaciones y sistemas operativos.</td><td>11 y 12</td><td>III</td></tr>
+<tr><td><b>RA4</b></td><td>Explica las mejoras tecnológicas desde Von Neumann al presente para reconocer las distintas líneas de evolución tecnológica y su potencial uso en el proceso de constante innovación y desarrollo de la tecnología informática.</td><td>13 a 16</td><td>IV</td></tr>
+</tbody></table></div>
+<p>La columna «Unidad» es la numeración del cronograma, distinta de la que usa este resumen. Los enlaces de cada resultado llevan a los temas donde está la respuesta (correspondencia agregada en este resumen).</p>
+
+<h5>RA1 · Funcionamiento interno del procesador</h5>
+<div class="tw"><table>
+<thead><tr><th>Tema</th><th>Preguntas</th><th>Repasar</th></tr></thead>
+<tbody>
+<tr><td><b>Modelo de procesador</b></td><td>Se demuestra en principio con el <b>ejercicio del modelo</b>.</td><td><a href="modelo-procesador/modelo-procesador.html">modelo de procesador (documento aparte)</a></td></tr>
+<tr><td><b>Modos de direccionamiento</b></td><td>¿Cómo es el modo de direccionamiento inmediato? (o cualquiera de los otros) ¿Cuáles son las diferencias entre los <b>cinco modos</b>? ¿A qué modo pertenece una instrucción y en qué se diferencia respecto del dato asociado?</td><td><a href="#modo-de-direccionamiento-directo">directo</a> · <a href="#modo-de-direccionamiento-inmediato">inmediato</a> · <a href="#modo-de-direccionamiento-registro">registro</a> · <a href="#modo-de-direccionamiento-indexado-indirecto">indexado</a> · <a href="#modo-de-direccionamiento-relativo">relativo</a> · <a href="#cuadro-comparativo-de-los-modos-de-direccionamiento">cuadro comparativo</a></td></tr>
+</tbody></table></div>
+
+<h5>RA2 · Programación en Assembler</h5>
+<div class="tw"><table>
+<thead><tr><th>Tema</th><th>Preguntas</th><th>Repasar</th></tr></thead>
+<tbody>
+<tr><td><b>Programa escrito</b></td><td>El <b>programa de la parte escrita</b> es la demostración de este resultado, así que conviene practicarlo por cuenta propia.</td><td><a href="#simulador-de-la-pila">simulador de la pila</a></td></tr>
+<tr><td><b><code>CALL</code></b></td><td>¿Cómo trabaja el <code>CALL</code>? (son cuatro pasos, uno por ciclo de reloj, sin contar el <code>RET</code>; hay que saber explicarlos)</td><td><a href="#llamado-a-subrutinas-call-y-ret">CALL y RET</a> · <a href="#instrucciones-push-y-pop">PUSH y POP</a></td></tr>
+</tbody></table></div>
+
+<h5>RA3 · Interrupciones</h5>
+<div class="tw"><table>
+<thead><tr><th>Tema</th><th>Preguntas</th><th>Repasar</th></tr></thead>
+<tbody>
+<tr><td><b>Tabla de vectores</b></td><td>¿Para qué se usan las interrupciones? Para saltar de una aplicación al sistema operativo, consultando la tabla de vectores. ¿Qué es la <b>tabla de vectores</b> de interrupción? ¿Qué contienen los vectores?</td><td><a href="#interrupciones-por-software-y-tabla-de-vectores">tabla de vectores</a></td></tr>
+<tr><td><b>Interrupción por software</b></td><td>¿Qué hace una interrupción por software?</td><td><a href="#ejecucion-de-una-interrupcion-por-software">interrupción por software</a> · <a href="#cuadro-comparativo-call-int-por-software-e-int-por-hardware">cuadro comparativo</a></td></tr>
+<tr><td><b>Interrupción por hardware</b></td><td>¿Cómo trabaja una <b>interrupción por hardware</b>? Es una pregunta que le gusta hacer: tienen que quedar claras las distintas etapas, que son todas lógicas.</td><td><a href="#interrupciones-por-hardware">interrupción por hardware</a></td></tr>
+</tbody></table></div>
+
+<h5>RA4 · Mejoras tecnológicas (las tres últimas unidades)</h5>
+<div class="tw"><table>
+<thead><tr><th>Tema</th><th>Preguntas</th><th>Repasar</th></tr></thead>
+<tbody>
+<tr><td><b>Memoria caché</b></td><td>¿Qué es? ¿Qué es el TAG? ¿Qué tipos de caché conocés? ¿Qué es la proximidad? ¿Qué es un <i>miss</i> y un <i>hit</i>? ¿Cómo funciona?</td><td><a href="#por-que-existe-la-memoria-cache">por qué existe</a> · <a href="#como-se-organiza-correspondencia-directa-y-asociativa">organización</a> · <a href="#escritura-write-through-y-reemplazo-del-bloque">escritura</a> · <a href="#niveles-l1-l2-y-l3">niveles</a></td></tr>
+<tr><td><b>Accesos a memoria</b></td><td>Con la caché dentro del procesador, ¿cómo son los accesos? Se espera que digas que las memorias son <b>sincrónicas</b> y que la transferencia se hace en <b>8 bloques de 8 bytes</b>. ¿Cómo es el <i>dual channel</i>? ¿Cómo son las memorias DDR?</td><td><a href="#bloques-de-64-bytes-y-memorias-sincronicas">bloques de 64 bytes</a></td></tr>
+<tr><td><b>Procesadores</b></td><td>¿Qué es el <i>pipelining</i>? A partir de él, ¿qué tipos de procesadores existen hoy? ¿Diferencia entre CISC y RISC, ventajas y desventajas? ¿Qué es un procesador de múltiples núcleos? ¿Qué es un <i>thread</i>?</td><td><a href="#pipeline-procesadores-escalares-y-superescalares">pipeline</a> · <a href="#problemas-del-pipeline-risc-y-cisc">RISC y CISC</a> · <a href="#hilos-threading-y-multinucleo">hilos y núcleos</a></td></tr>
+<tr><td><b>DMA</b></td><td>¿Qué es el acceso directo a memoria? ¿Para qué se usa? ¿Por qué es una mejora? ¿Cómo trabaja? ¿Cuáles son las fases?</td><td><a href="#entrada-salida-programada-pio-y-acceso-directo-a-memoria-dma">PIO y DMA</a></td></tr>
+</tbody></table></div>
+<p class="fuente">Fuente: video final-recomendaciones (minutos 20 a 25).</p>
+</article>
+
+<article class="tema">
+<h4>Cómo responder</h4>
+<p>Lo que se evalúa es que puedas <b>explicarle a un tercero</b>, como ingeniero, las cosas que aprendiste.</p>
+<ul>
+<li><b>Precisión:</b> son explicaciones técnicas.</li>
+<li><b>Que soporte una repregunta:</b> si decís que algo se forma con tal y tal cosa, tenés que poder responder «¿y qué es esto?». No armes un discurso con cosas que no sabés lo que son.</li>
+<li><b>Anticipate:</b> al preparar una respuesta, pensá qué te van a preguntar sobre ella.</li>
+<li><b>Mejor general y sólido que profundo y flojo:</b> si no podés sostener el detalle, explicá a un nivel más general.</li>
+<li><b>No son datos sueltos:</b> no se prepara como historia. Hay que explicar por qué ocurre cada cosa y cómo interactúan las partes.</li>
+</ul>
+<div class="box"><strong>Señal de que está aprendido</strong>Podés contárselo a otro con naturalidad, porque lo comprendiste.</div>
+<p class="fuente">Fuente: video final-recomendaciones (minutos 25 a 29).</p>
+</article>
+
+</section>

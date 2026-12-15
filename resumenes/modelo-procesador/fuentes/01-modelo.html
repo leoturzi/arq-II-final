@@ -1,0 +1,297 @@
+<header class="intro"><h1>Modelo de procesador: ejecución de un programa ciclo a ciclo</h1><p>Cómo se completa, hoja por hoja, el modelo de procesador (registros maestro-esclavo, UAL, unidad de control con ROM de microcódigo y memoria) para ejecutar cualquier instrucción de su juego de instrucciones. Sale de los videos 30 a 34, del checklist de la cátedra y del modelo en blanco; incluye un simulador que resuelve el modelo paso a paso sobre el dibujo y un modo de práctica.</p></header>
+<section class="unidad" data-corto="Modelo de procesador">
+<h2>Modelo de procesador · Ejecución de un programa</h2>
+<article class="tema" data-video="30_Ejecución_de_un_Programa">
+<h4>Cómo se lee una hoja</h4>
+<div class="def"><b>Hoja</b>: una copia del dibujo del modelo que representa <b>un ciclo de clock</b>. La fase de pedido ocupa dos ciclos (dos hojas) y la fase de ejecución uno o dos, según la instrucción. Una hoja muestra dos instantes del mismo ciclo: con el clock en cero y con el clock en uno.</div>
+<h5>Las tres etapas de cada hoja</h5>
+<ol class="steps">
+<li><b>El clock todavía no funciona.</b> Es la situación de inicio: lo que ya está escrito antes de que el tiempo avance (memoria, valores que traen los registros, RL). Se anota en la mitad Ck=0.</li>
+<li><b>El clock vale cero.</b> Arranca el tiempo con Ck=0: el RL activa la ROM de control, salen las líneas de control, la información viaja por el datapath y se completan los maestros de todos los registros.</li>
+<li><b>El clock vale uno.</b> El clock pasa a 1: se analiza qué cambia en el RL y qué registros cambian (los que tienen su línea de control en 1), y se anotan las consecuencias.</li>
+</ol>
+<h5>Cada registro está partido en dos mitades</h5>
+<p>Cada registro es de 4 bits y está hecho con cuatro flip-flops maestro-esclavo. En el dibujo aparece partido en dos mitades:</p>
+<ul>
+<li><b>Mitad izquierda (Ck=0)</b>: cómo está el registro antes de que el clock funcione y mientras el clock vale cero.</li>
+<li><b>Mitad derecha (Ck=1)</b>: cómo queda cuando el clock pasa a uno.</li>
+<li>En cada mitad, el valor de arriba es el del <b>maestro</b> y el de abajo es el del <b>esclavo</b>.</li>
+</ul>
+<div class="box warn"><strong>No hay registros duplicados</strong>Las dos mitades no son ocho flip-flops: son los mismos cuatro, «fotografiados» una vez con el clock en cero y otra con el clock en uno. Mostrarlos así permite ver cómo estaba el registro en cada instante y entender por qué pasó cada cosa.</div>
+<div class="tw"><table>
+<tr><th></th><th>Ck = 0 (mitad izquierda)</th><th>Ck = 1 (mitad derecha)</th></tr>
+<tr><td><b>Maestro</b> (arriba)</td><td>copia lo que hay en la entrada</td><td>retiene lo que copió</td></tr>
+<tr><td><b>Esclavo</b> (abajo)</td><td>retiene el valor anterior</td><td>copia lo que retiene el maestro</td></tr>
+</table></div>
+<p>Ejemplo del profesor: si con Ck=0 hay <code>1101</code> en el maestro y <code>0001</code> en el esclavo, con Ck=1 el maestro retiene <code>1101</code> y el esclavo copia <code>1101</code>. Cuando el clock vuelva a 0 en la hoja siguiente, el registro arranca con <code>1101</code> retenido en el esclavo.</p>
+<div class="box note"><strong>Dónde guarda su contenido un registro</strong>En el esclavo: es lo que está disponible en la salida del registro para ser usado. Para saber qué dato entrega un registro hay que mirar su esclavo.</div>
+<h5>Los registros con línea de control</h5>
+<p>El clock llega a casi todos los registros a través de una AND con su línea de control (<code>CA</code>, <code>CB</code>, <code>CIP</code>, <code>CRDI</code>, <code>CRI</code>, <code>CRE</code>). Entonces:</p>
+<ul>
+<li><b>Línea de control en 1</b>: entra el ciclo de clock completo. Con Ck=0 el maestro copia y el esclavo retiene; con Ck=1 el maestro retiene y el esclavo copia al maestro: <b>el registro cambia</b>.</li>
+<li><b>Línea de control en 0</b>: el clock no entra. El esclavo retiene siempre y el maestro sigue copiando su entrada: <b>el registro no cambia</b> (aunque el maestro muestre otro valor).</li>
+</ul>
+<h5>El RL es distinto</h5>
+<p>El <b>RL</b> (registro localizador, el que direcciona la ROM de control) es el único registro del procesador que recibe el clock en todo momento, y lo recibe invertido: con Ck=1 su maestro copia y su esclavo retiene; cuando el clock cae a 0 su maestro retiene y su esclavo copia lo que el maestro tenía. Por eso el RL cambia en cada ciclo, al comenzar la hoja siguiente.</p>
+<h5>Qué se anota cuando no se sabe</h5>
+<p>Los valores que no están determinados se anotan <code>XXXX</code>: puede haber ceros, unos o una combinación, pero algo hay, porque ninguna electrónica queda indefinida al arrancar; lo que no se sabe es qué. No hay que inferir nada: se sigue la secuencia lógica de propagación de los datos.</p>
+<p class="fuente">Fuente: video 30_Ejecución_de_un_Programa (minutos 10 a 14); checklist de la cátedra.</p>
+</article>
+<article class="tema">
+<h4>Líneas de control y ROM de control</h4>
+<p>La unidad de control tiene una ROM de microcódigo con 17 posiciones. Cada posición activa, a su salida, las <b>24 líneas de control</b> del procesador y trae además 4 bits con el «RL siguiente». En el dibujo, el nombre de cada línea indica a dónde llega: no hace falta seguir el cable.</p>
+<h5>Cómo se leen los nombres</h5>
+<ul>
+<li>Las líneas que empiezan con <b>H</b> habilitan que la información llegue a la entrada de la UAL.</li>
+<li>Las que empiezan con <b>C</b> permiten que la información se copie en un registro (IP, RDI, RI, RE, A, B).</li>
+<li>Hay pocas con otro nombre: <b>E</b> y <b>M</b> manejan dos multiplexores, <b>-/+</b> controla la UAL y <b>AM</b> y <b>L/E</b> controlan la memoria.</li>
+</ul>
+<div class="box note"><strong>Orden de análisis</strong>Siempre se miran primero las H (qué información llega a la UAL y cómo se distribuye después), luego las C (dónde entra), después la memoria (AM y L/E) y por último los multiplexores (M y E).</div>
+<div class="tw"><table>
+<tr><th>Línea</th><th>Qué hace</th></tr>
+<tr><td><code>-/+</code></td><td>Controla la UAL: en 0 suma (X + Y) y en 1 resta (X − Y).</td></tr>
+<tr><td><code>HIP</code></td><td>Habilita la salida del IP hacia la UAL. El IP siempre va al bus Y.</td></tr>
+<tr><td><code>H0X, H0Y</code></td><td>Habilitan 0000 (el registro R0) hacia el bus X o el bus Y. Sirve para dejar pasar un dato sin cambio: se le suma cero.</td></tr>
+<tr><td><code>HAX, HAY, HBX, HBY</code></td><td>Habilitan el contenido de A o de B hacia el bus X o el bus Y.</td></tr>
+<tr><td><code>HRIX, HRIY</code></td><td>Habilitan el dato asociado del RI hacia el bus X o el bus Y.</td></tr>
+<tr><td><code>HX1, HY1</code></td><td>Habilitan el dato que entrega la memoria (RDA) hacia el bus X o el bus Y.</td></tr>
+<tr><td><code>HX2, HY2</code></td><td>Habilitan el bus X o el bus Y hacia el bus de datos de la memoria (para escribir).</td></tr>
+<tr><td><code>CA, CB, CIP, CRDI, CRI, CRE</code></td><td>Habilitan el clock de cada registro: permiten que el registro copie el dato que le llega (A, B, IP, RDI, RI o RE).</td></tr>
+<tr><td><code>M</code></td><td>Multiplexor del IP: con M = 1 el IP copia lo que viene por el bus W y con M = 0 copia IP + 2 (el sumador «tonto» que siempre suma 2).</td></tr>
+<tr><td><code>E</code></td><td>Multiplexor del RL: con E = 0 el RL copia el «RL siguiente» de la ROM; con E = 1 copia el código de operación del RI.</td></tr>
+<tr><td><code>AM</code></td><td>Modo de acceso a la memoria: con 1 se direcciona una posición; con 0, dos posiciones.</td></tr>
+<tr><td><code>L/E</code></td><td>Lectura/escritura: con 0 en la ROM la memoria queda en modo lectura; con 1 pasa a escribir en la segunda mitad del ciclo.</td></tr>
+</table></div>
+<h5>Los buses y la UAL</h5>
+<p>Las salidas de los registros llegan a las entradas de la UAL por el bus X y el bus Y; la UAL suma o resta y el resultado sale por el bus W, que llega a las entradas de los registros. Son buses de 4 bits. Para que un dato pase sin cambio se le suma cero: si B vale cualquier cosa, se lo manda por un lado, se le suma 0 y a la salida está el valor de B, que puede ir a cualquier registro. La UAL también calcula los flags <code>S Z V C</code> (signo, cero, overflow, carry) que guarda el RE cuando <code>CRE</code> vale 1.</p>
+<h5>La memoria: AM y L/E</h5>
+<ul>
+<li><b>AM</b> (modo de acceso): en 1 se direcciona <b>una</b> posición; en 0 se direccionan <b>dos</b> (por eso las instrucciones, de código de operación y dato asociado, se leen con AM = 0).</li>
+<li><b>L/E</b>: el modo lectura está habilitado con un 0 en la ROM. Cuando la ROM trae un 1, la línea pasa por una compuerta que incorpora el clock: durante la primera mitad del ciclo la memoria sigue leyendo (medio ciclo para que se estabilice el dato) y recién en la segunda mitad, con Ck=1, pasa a escribir.</li>
+<li>La memoria no tiene una línea que habilite su salida: cuando recibe una dirección, entrega su dato.</li>
+</ul>
+<h5>Contenido de la ROM de control</h5>
+<p>Cada instrucción empieza en la posición de la ROM igual a su código de operación; las dos primeras posiciones (<code>0000</code> y <code>0001</code>) son la fase de pedido, igual para todas. Solo en la posición <code>0001</code> la línea E vale 1: ahí lo que va al RL viene del RI y los 4 bits de la ROM no importan. La instrucción <code>JNZ</code> usa dos posiciones: la <code>1111</code> se divide en dos según el flag Z del RE (con Z = 1 no salta; con Z = 0 salta).</p>
+<div class="tw"><table>
+<tr><th>Posición</th><th>Líneas en 1</th><th>RL siguiente</th></tr>
+<tr><td><code>0000</code></td><td><code>HIP</code>, <code>CRDI</code>, <code>H0X</code></td><td><code>0001</code></td></tr>
+<tr><td><code>0001</code></td><td><code>CIP</code>, <code>CRI</code>, <code>E</code></td><td><code>—</code></td></tr>
+<tr><td><code>0010</code></td><td><code>CRDI</code>, <code>H0Y</code>, <code>HRIX</code>, <code>AM</code>, <code>M</code></td><td><code>0011</code></td></tr>
+<tr><td><code>0011</code></td><td><code>HY1</code>, <code>CA</code>, <code>HAX</code>, <code>CRE</code>, <code>AM</code>, <code>M</code></td><td><code>0000</code></td></tr>
+<tr><td><code>0100</code></td><td><code>-/+</code>, <code>CA</code>, <code>HAX</code>, <code>CRE</code>, <code>HBY</code>, <code>M</code></td><td><code>0000</code></td></tr>
+<tr><td><code>0101</code></td><td><code>CRDI</code>, <code>H0Y</code>, <code>HRIX</code>, <code>AM</code>, <code>M</code></td><td><code>0110</code></td></tr>
+<tr><td><code>0110</code></td><td><code>-/+</code>, <code>HY1</code>, <code>CA</code>, <code>HAX</code>, <code>CRE</code>, <code>AM</code>, <code>M</code></td><td><code>0000</code></td></tr>
+<tr><td><code>0111</code></td><td><code>CRDI</code>, <code>H0Y</code>, <code>HRIX</code>, <code>AM</code>, <code>M</code></td><td><code>1000</code></td></tr>
+<tr><td><code>1000</code></td><td><code>H0Y</code>, <code>HX1</code>, <code>CA</code>, <code>AM</code>, <code>M</code></td><td><code>0000</code></td></tr>
+<tr><td><code>1001</code></td><td><code>H0Y</code>, <code>HRIX</code>, <code>CB</code>, <code>M</code></td><td><code>0000</code></td></tr>
+<tr><td><code>1010</code></td><td><code>CRDI</code>, <code>H0Y</code>, <code>HRIX</code>, <code>AM</code>, <code>M</code></td><td><code>1011</code></td></tr>
+<tr><td><code>1011</code></td><td><code>HAX</code>, <code>AM</code>, <code>L/E</code>, <code>HX2</code>, <code>M</code></td><td><code>0000</code></td></tr>
+<tr><td><code>1100</code></td><td><code>CRDI</code>, <code>H0Y</code>, <code>HBX</code>, <code>AM</code>, <code>M</code></td><td><code>1101</code></td></tr>
+<tr><td><code>1101</code></td><td><code>-/+</code>, <code>HY1</code>, <code>CA</code>, <code>HAX</code>, <code>CRE</code>, <code>AM</code>, <code>M</code></td><td><code>0000</code></td></tr>
+<tr><td><code>1110</code></td><td><code>CA</code>, <code>HAX</code>, <code>CRE</code>, <code>HBY</code>, <code>M</code></td><td><code>0000</code></td></tr>
+<tr><td><code>1111 · Z=1</code></td><td><code>M</code></td><td><code>0000</code></td></tr>
+<tr><td><code>1111 · Z=0</code></td><td><code>HIP</code>, <code>CIP</code>, <code>HRIX</code>, <code>M</code></td><td><code>0000</code></td></tr>
+</table></div>
+<div class="box note"><strong>Dónde mirar</strong>El contenido de la tabla es el que figura en el modelo en blanco (PNG que entregó la cátedra): cada fila de 24 bits sigue el orden de las líneas de izquierda a derecha debajo de la ROM (<code>-/+</code>, <code>HIP</code>, <code>CIP</code>, <code>CRDI</code>, <code>H0X</code>, <code>H0Y</code>, <code>CRI</code>, <code>HRIX</code>, <code>HRIY</code>, <code>HX1</code>, <code>HY1</code>, <code>CA</code>, <code>HAX</code>, <code>HAY</code>, <code>CRE</code>, <code>CB</code>, <code>HBX</code>, <code>HBY</code>, <code>AM</code>, <code>L/E</code>, <code>HX2</code>, <code>HY2</code>, <code>M</code>, <code>E</code>).</div>
+<h5>El multiplexor M</h5>
+<p>M vale 0 solo en la fase de pedido y 1 en toda la fase de ejecución. Da lo mismo en la mayoría de los ciclos, porque el IP solo copia (CIP = 1) en el segundo ciclo de la fase de pedido y en el salto; hacerlo así es solo un criterio de orden, como los que se siguen al programar.</p>
+<p class="fuente">Fuente: video 30_Ejecución_de_un_Programa (minutos 4 a 10); contenido de la ROM leído del PNG «Modelo en Blanco cuatro ciclos».</p>
+</article>
+<article class="tema">
+<h4>Checklist: cómo completar una hoja</h4>
+<p>Con estos pasos, repetidos hoja tras hoja, se puede ejecutar cualquier instrucción: el ejercicio está resuelto en el propio programa, así que si el programa está bien escrito el resultado sale solo, siempre que no se cometa un error en los pasos automáticos y repetitivos que haría el procesador por dentro.</p>
+<h5>Primera hoja (situación de inicio del programa, clock en cero)</h5>
+<ol class="steps">
+<li>Poner un rótulo a la hoja.</li>
+<li>Programa y datos deben estar en la memoria.</li>
+<li>El IP debe apuntar a la dirección de la primera instrucción.</li>
+<li>En el modelo, al arrancar el RL comienza con <code>0000</code> (el primer ciclo de la fase de pedido, no la dirección del programa).</li>
+<li>Todo otro registro no determinado se completa con <code>XXXX</code>.</li>
+</ol>
+<p><i>A partir de aquí el clock arranca y se mantiene en cero.</i></p>
+<ol class="steps" start="5">
+<li>La salida del RL activa la ROM de la unidad de control.</li>
+<li>A la salida de la UC se activa el microcódigo (se activan las líneas).</li>
+<li>Marcar dónde se ponen en uno las líneas de control (las demás estarán en cero).</li>
+<li>Analizar los movimientos de información que generan las líneas de control en 1.</li>
+<li>Completar los valores de los maestros de <b>todos</b> los registros para Ck=0.</li>
+</ol>
+<p><i>A partir de aquí el clock pasa a uno.</i></p>
+<ol class="steps" start="10">
+<li>Analizar qué cambia en el RL.</li>
+<li>Analizar qué pasa con las líneas de control: <b>se mantienen</b>.</li>
+<li>Si las líneas se mantienen, a la UAL llega la misma información y sale la misma; los registros con la línea de control en cero <b>no tienen cambio</b>.</li>
+<li>Los registros con un uno en la línea de control experimentan un cambio: registrar ese cambio <b>y sus consecuencias</b> (posible direccionamiento de memoria o que lleguen datos a otra parte del procesador).</li>
+</ol>
+<p>La hoja termina con todos los registros completos para Ck=0 y para Ck=1.</p>
+<h5>Hojas siguientes (el clock pasa a cero)</h5>
+<ol class="steps">
+<li>Poner un rótulo a la hoja.</li>
+<li>Programa y datos deben mantenerse en la memoria.</li>
+<li>Todos los registros, salvo el RL, inician el ciclo con sus esclavos reteniendo el último valor que tenían al finalizar el ciclo anterior.</li>
+<li>Analizar el cambio en el RL.</li>
+</ol>
+<p><i>A partir de aquí el clock se mantiene en cero.</i> Se repiten los pasos 5 a 13 de la primera hoja, con una diferencia: antes de analizar los movimientos de información hay que <b>comprobar si la memoria viene direccionada desde el ciclo anterior</b> y, si corresponde, completar RDA. El procedimiento se repite hasta ejecutar el último ciclo de la última instrucción del programa.</p>
+<div class="box note"><strong>Qué es RDA</strong>RDA no es un registro: es la manera de mostrar el estado del bus de datos, es decir, lo que la memoria está entregando en ese momento.</div>
+<h5>Cómo se decide cada valor</h5>
+<div class="tw"><table>
+<tr><th>Qué</th><th>Cómo se obtiene</th></tr>
+<tr><td>Esclavos al inicio</td><td>Los esclavos de Ck=1 de la hoja anterior (el RL: lo que tenía su maestro).</td></tr>
+<tr><td>Posición de la ROM</td><td>El RL. Con RL = <code>1111</code> se mira además el flag Z del RE: Z = 0 salta, Z = 1 no salta.</td></tr>
+<tr><td>Líneas de control</td><td>Los 24 bits de esa posición. Todo lo que no es 1 es 0.</td></tr>
+<tr><td>X e Y</td><td>Lo que habilitan las líneas H en 1. Si no hay ninguna H hacia un bus, ese bus es <code>XXXX</code>.</td></tr>
+<tr><td>W y flags</td><td>La UAL: W = X + Y (o X − Y si <code>-/+</code> = 1). Con X o Y indeterminados, W y los flags son <code>XXXX</code>.</td></tr>
+<tr><td>Maestros con Ck=0</td><td>Lo que tienen en su entrada: A, B y RDI copian W; RE copia los flags; IP copia W (M = 1) o IP + 2 (M = 0); RI copia RDA.</td></tr>
+<tr><td>Registro con C = 1, Ck=1</td><td>Maestro retiene lo que copió; esclavo copia al maestro.</td></tr>
+<tr><td>Registro con C = 0, Ck=1</td><td>Todo igual que con Ck=0.</td></tr>
+<tr><td>RL, Ck=1</td><td>El maestro copia: el «RL siguiente» de la ROM si E = 0, o el código de operación del RI (ya actualizado) si E = 1.</td></tr>
+<tr><td>Memoria direccionada</td><td>Con el RDI nuevo (esclavo de Ck=1). Una posición si AM = 1, dos si AM = 0.</td></tr>
+<tr><td>RDA con Ck=0</td><td>Lo que entrega la memoria direccionada en el ciclo anterior, si AM no cambió. Si AM cambió, no se sabe todavía: <code>XXXX</code>. Con una sola posición, solo se completa la parte baja.</td></tr>
+</table></div>
+<p class="fuente">Fuente: checklist de la cátedra (dos páginas); videos 31_Primer_Ciclo_Fase_Pedido y 32_Segundo_Ciclo_Fase_Pedido; la tabla de decisión resume las reglas que aplica el profesor en esos videos.</p>
+</article>
+<article class="tema" data-video="31_Primer_Ciclo_Fase_Pedido">
+<h4>Ejemplo del profesor: MOV A,[1101] en cuatro hojas</h4>
+<h5>El programa</h5>
+<p>El programa no lleva a ningún lado, pero permite ejercitar las distintas instrucciones en distintos modos de direccionamiento: mueve un dato a A, le resta otro, configura un índice en B, resta indexado, pregunta si el resultado es cero (JNZ) y guarda el resultado en memoria.</p>
+<div class="tw"><table><tr><th>Dirección</th><th>Cód. op.</th><th>Dato asociado</th><th>Instrucción</th></tr><tr><td><code>0000</code></td><td><code>0111</code></td><td><code>1101</code></td><td>MOV A,[1101]</td></tr><tr><td><code>0010</code></td><td><code>0101</code></td><td><code>1110</code></td><td>SUB A,[1110]</td></tr><tr><td><code>0100</code></td><td><code>1001</code></td><td><code>1110</code></td><td>MOV B,1110</td></tr><tr><td><code>0110</code></td><td><code>1100</code></td><td><code>0000</code></td><td>SUB A,[B]</td></tr><tr><td><code>1000</code></td><td><code>1111</code></td><td><code>1100</code></td><td>JNZ 1100 (en Assembler: 0110)</td></tr><tr><td><code>1010</code></td><td><code>1010</code></td><td><code>1111</code></td><td>MOV [1111],A</td></tr></table></div>
+<p>Datos (área de variables): en <code>1101</code> hay un 6 (<code>0110</code>) y en <code>1110</code> un 2 (<code>0010</code>).</p>
+<div class="box note"><strong>El salto es relativo</strong>En Assembler el JNZ lleva una dirección absoluta; en lenguaje máquina es un salto relativo: el dato asociado es el valor que se suma al IP. Acá el IP ya apunta a <code>1010</code> cuando se ejecuta el salto y <code>1010 + 1100</code> da <code>0110</code> (en 4 bits), la dirección de la segunda resta.</div>
+<h5>Recorrido de cada hoja</h5>
+<h5>Hoja 1 · primer ciclo de la fase de pedido</h5>
+<p>Es el primer ciclo de la fase de pedido de <code>MOV A,[1101]</code>. Situación de inicio: el IP apunta a <code>0000</code>, el RL vale <code>0000</code> y los demás registros están en <code>XXXX</code>. El RL activa la posición <code>0000</code> de la ROM: valen 1 las líneas <code>HIP</code>, <code>CRDI</code>, <code>H0X</code>. Entra a la UAL X = <code>0000</code> (por H0X) e Y = <code>0000</code> (por HIP, que siempre va al bus Y); como <code>-/+</code> vale 0 la UAL suma y da <code>0000</code> con los flags <code>0100</code> (signo 0, <b>Z = 1</b> porque el resultado es cero, overflow 0, carry 0). CRE vale 0, así que esos flags no llegan a guardarse, pero es prolijo anotarlos porque son cosas que pasan.</p><p>Con Ck=0 todos los maestros copian su entrada: A, B y RDI copian <code>0000</code>; el RE copia <code>0100</code>; el IP, con <b>M = 0</b>, copia IP + 2 = <code>0010</code>; el RI copia lo que haya en RDA, que es indeterminado. Con Ck=1 solo cambia el RDI (CRDI = 1): su esclavo pasa a <code>0000</code>, sale por el bus de direcciones y <b>direcciona la posición 0000 de la memoria en modo lectura y de dos posiciones</b> (AM = 0). El RL copia <code>0001</code> en el maestro (E = 0).</p>
+<p>Microcódigo de la posición <code>0000</code>: <code>0101 1000 0000 0000 0000 0000</code> con RL siguiente <code>0001</code>. UAL: X = <code>0000</code>, Y = <code>0000</code>, W = <code>0000</code>, flags <code>0100</code>.</p>
+<div class="tw"><table>
+<tr><th rowspan="2">Registro</th><th colspan="2">Ck = 0</th><th colspan="2">Ck = 1</th></tr>
+<tr><th>maestro</th><th>esclavo</th><th>maestro</th><th>esclavo</th></tr>
+<tr><td>A</td><td><code>0000</code></td><td><code>XXXX</code></td><td><code>0000</code></td><td><code>XXXX</code></td></tr>
+<tr><td>B</td><td><code>0000</code></td><td><code>XXXX</code></td><td><code>0000</code></td><td><code>XXXX</code></td></tr>
+<tr><td>IP</td><td><code>0010</code></td><td><code>0000</code></td><td><code>0010</code></td><td><code>0000</code></td></tr>
+<tr><td>RDI</td><td><code>0000</code></td><td><code>XXXX</code></td><td><code>0000</code></td><td><code>0000</code></td></tr>
+<tr><td>RE</td><td><code>0100</code></td><td><code>XXXX</code></td><td><code>0100</code></td><td><code>XXXX</code></td></tr>
+<tr><td>RI (cód. op.)</td><td><code>XXXX</code></td><td><code>XXXX</code></td><td><code>XXXX</code></td><td><code>XXXX</code></td></tr>
+<tr><td>RI (dato)</td><td><code>XXXX</code></td><td><code>XXXX</code></td><td><code>XXXX</code></td><td><code>XXXX</code></td></tr>
+<tr><td>RL</td><td><code>0000</code></td><td><code>0000</code></td><td><code>0001</code></td><td><code>0000</code></td></tr>
+</table></div>
+<h5>Hoja 2 · segundo ciclo de la fase de pedido</h5>
+<p>Segundo ciclo de la fase de pedido. Los esclavos arrancan con lo que quedó al final de la hoja anterior; el RL pasa a <code>0001</code>. Como la memoria venía direccionada desde el ciclo anterior (RDI = <code>0000</code>, AM sigue en 0), ya entrega el dato: en RDA aparece <code>0111</code> (el código de operación, en la parte baja del bus) y <code>1101</code> (el dato asociado, en la parte alta). La posición <code>0001</code> de la ROM activa <code>CIP</code>, <code>CRI</code>, <code>E</code>: <b>E = 1</b> y M = 0.</p><p>No hay ninguna H en 1, así que no se sabe qué entra ni sale de la UAL (<code>XXXX</code>, también los flags). Con Ck=0 los maestros de A, B, RDI y RE copian <code>XXXX</code>, el IP copia IP + 2 = <code>0010</code> y el RI copia <code>0111</code> y <code>1101</code>. Con Ck=1 cambian el IP (pasa a <code>0010</code>, apunta a la próxima instrucción) y el RI (pasa a ser la instrucción actual: <code>0111 1101</code>), <b>en el mismo instante</b>. El maestro del RL, con E = 1, copia el código de operación del RI recién actualizado: <code>0111</code>. Así termina la fase de pedido.</p>
+<p>Microcódigo de la posición <code>0001</code>: <code>0010 0010 0000 0000 0000 0001</code> con RL siguiente <code>XXXX</code>. UAL: X = <code>XXXX</code>, Y = <code>XXXX</code>, W = <code>XXXX</code>, flags <code>XXXX</code>.</p>
+<div class="tw"><table>
+<tr><th rowspan="2">Registro</th><th colspan="2">Ck = 0</th><th colspan="2">Ck = 1</th></tr>
+<tr><th>maestro</th><th>esclavo</th><th>maestro</th><th>esclavo</th></tr>
+<tr><td>A</td><td><code>XXXX</code></td><td><code>XXXX</code></td><td><code>XXXX</code></td><td><code>XXXX</code></td></tr>
+<tr><td>B</td><td><code>XXXX</code></td><td><code>XXXX</code></td><td><code>XXXX</code></td><td><code>XXXX</code></td></tr>
+<tr><td>IP</td><td><code>0010</code></td><td><code>0000</code></td><td><code>0010</code></td><td><code>0010</code></td></tr>
+<tr><td>RDI</td><td><code>XXXX</code></td><td><code>0000</code></td><td><code>XXXX</code></td><td><code>0000</code></td></tr>
+<tr><td>RE</td><td><code>XXXX</code></td><td><code>XXXX</code></td><td><code>XXXX</code></td><td><code>XXXX</code></td></tr>
+<tr><td>RI (cód. op.)</td><td><code>0111</code></td><td><code>XXXX</code></td><td><code>0111</code></td><td><code>0111</code></td></tr>
+<tr><td>RI (dato)</td><td><code>1101</code></td><td><code>XXXX</code></td><td><code>1101</code></td><td><code>1101</code></td></tr>
+<tr><td>RL</td><td><code>0001</code></td><td><code>0001</code></td><td><code>0111</code></td><td><code>0001</code></td></tr>
+</table></div>
+<h5>Hoja 3 · primer ciclo de la fase de ejecución</h5>
+<p>Primer ciclo de la fase de ejecución. El RL arranca en <code>0111</code> (lo que su maestro retuvo) y activa la posición <code>0111</code> de la ROM: valen 1 <code>CRDI</code>, <code>H0Y</code>, <code>HRIX</code>, <code>AM</code>, <code>M</code>. H0Y pone <code>0000</code> en Y y HRIX lleva a X el <b>dato asociado</b> del RI (<code>1101</code>): la UAL suma y W = <code>1101</code>, con flags <code>1000</code> (signo 1, cero 0). Es una instrucción de direccionamiento directo, así que el dato asociado es la <b>dirección del dato</b>.</p><p>AM pasó de 0 a 1 respecto del ciclo anterior: la memoria tiene un transitorio y no se sabe qué entrega, así que RDA es <code>XXXX</code>. Con Ck=1 cambia solo el RDI (CRDI = 1): su esclavo pasa a <code>1101</code>, sale por el bus de direcciones y <b>direcciona una sola posición</b> (AM = 1), la <code>1101</code>, donde está el dato. El RL copia <code>1000</code> en el maestro.</p>
+<p>Microcódigo de la posición <code>0111</code>: <code>0001 0101 0000 0000 0010 0010</code> con RL siguiente <code>1000</code>. UAL: X = <code>1101</code>, Y = <code>0000</code>, W = <code>1101</code>, flags <code>1000</code>.</p>
+<div class="tw"><table>
+<tr><th rowspan="2">Registro</th><th colspan="2">Ck = 0</th><th colspan="2">Ck = 1</th></tr>
+<tr><th>maestro</th><th>esclavo</th><th>maestro</th><th>esclavo</th></tr>
+<tr><td>A</td><td><code>1101</code></td><td><code>XXXX</code></td><td><code>1101</code></td><td><code>XXXX</code></td></tr>
+<tr><td>B</td><td><code>1101</code></td><td><code>XXXX</code></td><td><code>1101</code></td><td><code>XXXX</code></td></tr>
+<tr><td>IP</td><td><code>1101</code></td><td><code>0010</code></td><td><code>1101</code></td><td><code>0010</code></td></tr>
+<tr><td>RDI</td><td><code>1101</code></td><td><code>0000</code></td><td><code>1101</code></td><td><code>1101</code></td></tr>
+<tr><td>RE</td><td><code>1000</code></td><td><code>XXXX</code></td><td><code>1000</code></td><td><code>XXXX</code></td></tr>
+<tr><td>RI (cód. op.)</td><td><code>XXXX</code></td><td><code>0111</code></td><td><code>XXXX</code></td><td><code>0111</code></td></tr>
+<tr><td>RI (dato)</td><td><code>XXXX</code></td><td><code>1101</code></td><td><code>XXXX</code></td><td><code>1101</code></td></tr>
+<tr><td>RL</td><td><code>0111</code></td><td><code>0111</code></td><td><code>1000</code></td><td><code>0111</code></td></tr>
+</table></div>
+<h5>Hoja 4 · segundo ciclo de la fase de ejecución</h5>
+<p>Segundo ciclo de la fase de ejecución. El RL arranca en <code>1000</code> y activa la posición <code>1000</code>: valen 1 <code>H0Y</code>, <code>HX1</code>, <code>CA</code>, <code>AM</code>, <code>M</code>. La memoria venía direccionada desde el ciclo pasado (RDI = <code>1101</code>) y AM no cambió, así que ya entrega su dato: en la parte baja de RDA está <code>0110</code> (el valor 6) y la parte alta queda <code>XXXX</code> porque, al ser una sola posición, no está determinada.</p><p>HX1 lleva el dato a X y H0Y pone 0 en Y: la UAL suma y W = <code>0110</code> (flags <code>0000</code>). Con Ck=0 todos los maestros copian W, pero solo <b>A</b> tiene CA = 1: con Ck=1 su maestro retiene <code>0110</code> y su esclavo copia <code>0110</code>. Se terminó la instrucción: el dato asociado se usó para direccionar la memoria y el dato que entregó la memoria se movió a A. Por eso esta instrucción se ejecuta en dos ciclos. El RL copia <code>0000</code>: la hoja siguiente es el primer ciclo de pedido de la instrucción que sigue.</p>
+<p>Microcódigo de la posición <code>1000</code>: <code>0000 0100 0101 0000 0010 0010</code> con RL siguiente <code>0000</code>. UAL: X = <code>0110</code>, Y = <code>0000</code>, W = <code>0110</code>, flags <code>0000</code>.</p>
+<div class="tw"><table>
+<tr><th rowspan="2">Registro</th><th colspan="2">Ck = 0</th><th colspan="2">Ck = 1</th></tr>
+<tr><th>maestro</th><th>esclavo</th><th>maestro</th><th>esclavo</th></tr>
+<tr><td>A</td><td><code>0110</code></td><td><code>XXXX</code></td><td><code>0110</code></td><td><code>0110</code></td></tr>
+<tr><td>B</td><td><code>0110</code></td><td><code>XXXX</code></td><td><code>0110</code></td><td><code>XXXX</code></td></tr>
+<tr><td>IP</td><td><code>0110</code></td><td><code>0010</code></td><td><code>0110</code></td><td><code>0010</code></td></tr>
+<tr><td>RDI</td><td><code>0110</code></td><td><code>1101</code></td><td><code>0110</code></td><td><code>1101</code></td></tr>
+<tr><td>RE</td><td><code>0000</code></td><td><code>XXXX</code></td><td><code>0000</code></td><td><code>XXXX</code></td></tr>
+<tr><td>RI (cód. op.)</td><td><code>0110</code></td><td><code>0111</code></td><td><code>0110</code></td><td><code>0111</code></td></tr>
+<tr><td>RI (dato)</td><td><code>XXXX</code></td><td><code>1101</code></td><td><code>XXXX</code></td><td><code>1101</code></td></tr>
+<tr><td>RL</td><td><code>1000</code></td><td><code>1000</code></td><td><code>0000</code></td><td><code>1000</code></td></tr>
+</table></div>
+<h5>Cómo sigue el programa</h5>
+<p>Se repite lo mismo con cada instrucción: se pone al lado una hoja nueva, se transcribe el programa, se copian los esclavos de Ck=1 como situación de inicio de Ck=0 y se recalcula el RL. La única diferencia entre una instrucción y otra es lo que ocurre en la fase de ejecución. Aplicando las mismas reglas al resto del programa, A vale 6, luego 4 (6 − 2), luego 2 (4 − 2): como el resultado no es cero, el flag Z vale 0 y el JNZ salta a la segunda resta. Después A vale 0, Z vale 1, el JNZ no salta y <code>MOV [1111],A</code> guarda <code>0000</code> en la posición <code>1111</code>. En total el programa ocupa 29 hojas.</p>
+<p class="fuente">Fuente: videos 30_Ejecución_de_un_Programa, 31_Primer_Ciclo_Fase_Pedido, 32_Segundo_Ciclo_Fase_Pedido, 33_Primer_Ciclo_Fase_Ejecucion y 34_Segundo_Ciclo_Fase_Ejecucion. El recorrido de las hojas 5 en adelante y el total de hojas se obtienen aplicando las reglas del modelo (no lo dice el profesor).</p>
+</article>
+<article class="tema">
+<h4>Las nueve instrucciones, ciclo por ciclo</h4>
+<p>Todas las instrucciones comparten la fase de pedido (posiciones <code>0000</code> y <code>0001</code> de la ROM). Lo que cambia es la fase de ejecución. El modelo tiene cuatro instrucciones de direccionamiento directo (mover, restar, sumar y mover en el otro sentido, con la dirección entre corchetes), una de direccionamiento inmediato (cargar una constante en B), dos de modo registro (restar y sumar A y B), una indexada (restar a A el dato cuya dirección está en B) y un salto condicional.</p>
+<div class="box note"><strong>Fase de pedido (común)</strong><br><b>Ciclo 1 · posición <code>0000</code>.</b> RDI ← 0 + IP: la UAL suma 0000 (H0X) más el IP (HIP) y el RDI lo copia (CRDI). Con AM = 0 la memoria queda direccionada en dos posiciones: la instrucción completa.<br><b>Ciclo 2 · posición <code>0001</code>.</b> RI ← la instrucción (CRI copia lo que entrega la memoria en RDA); IP ← IP + 2 (CIP con M = 0); E = 1: el RL copia el código de operación del RI.</div>
+<h5>ADD A,[dddd] · código <code>0010</code> · modo directo</h5><p>Suma a A el dato que está en la dirección dddd; el resultado queda en A.</p>
+<div class="tw"><table><tr><th>Ejecución</th><th>Posición</th><th>Líneas en 1</th><th>Qué pasa</th></tr><tr><td>ciclo 1</td><td><code>0010</code></td><td><code>CRDI</code>, <code>H0Y</code>, <code>HRIX</code>, <code>AM</code>, <code>M</code></td><td>RDI ← 0 + dddd: H0Y pone 0000 en Y, HRIX lleva el dato asociado a X, la UAL suma y CRDI copia. El dato asociado es la dirección: con AM = 1 queda direccionada una sola posición.</td></tr><tr><td>ciclo 2</td><td><code>0011</code></td><td><code>HY1</code>, <code>CA</code>, <code>HAX</code>, <code>CRE</code>, <code>AM</code>, <code>M</code></td><td>A ← A + [dddd]: HAX lleva A a X, HY1 lleva a Y el dato que entrega la memoria; -/+ = 0 suma; CA copia en A y CRE guarda los flags.</td></tr></table></div>
+<h5>SUB A,B · código <code>0100</code> · modo registro</h5><p>Resta B de A; el resultado queda en A.</p>
+<div class="tw"><table><tr><th>Ejecución</th><th>Posición</th><th>Líneas en 1</th><th>Qué pasa</th></tr><tr><td>único ciclo</td><td><code>0100</code></td><td><code>-/+</code>, <code>CA</code>, <code>HAX</code>, <code>CRE</code>, <code>HBY</code>, <code>M</code></td><td>A ← A − B: HAX lleva A a X, HBY lleva B a Y, -/+ = 1 resta, CA copia en A y CRE guarda los flags.</td></tr></table></div>
+<h5>SUB A,[dddd] · código <code>0101</code> · modo directo</h5><p>Resta de A el dato que está en la dirección dddd; el resultado queda en A.</p>
+<div class="tw"><table><tr><th>Ejecución</th><th>Posición</th><th>Líneas en 1</th><th>Qué pasa</th></tr><tr><td>ciclo 1</td><td><code>0101</code></td><td><code>CRDI</code>, <code>H0Y</code>, <code>HRIX</code>, <code>AM</code>, <code>M</code></td><td>RDI ← 0 + dddd (igual que la posición 0010).</td></tr><tr><td>ciclo 2</td><td><code>0110</code></td><td><code>-/+</code>, <code>HY1</code>, <code>CA</code>, <code>HAX</code>, <code>CRE</code>, <code>AM</code>, <code>M</code></td><td>A ← A − [dddd]: igual que la posición 0011 pero con -/+ = 1.</td></tr></table></div>
+<h5>MOV A,[dddd] · código <code>0111</code> · modo directo</h5><p>Copia en A el dato que está en la dirección dddd.</p>
+<div class="tw"><table><tr><th>Ejecución</th><th>Posición</th><th>Líneas en 1</th><th>Qué pasa</th></tr><tr><td>ciclo 1</td><td><code>0111</code></td><td><code>CRDI</code>, <code>H0Y</code>, <code>HRIX</code>, <code>AM</code>, <code>M</code></td><td>RDI ← 0 + dddd (igual que la posición 0010).</td></tr><tr><td>ciclo 2</td><td><code>1000</code></td><td><code>H0Y</code>, <code>HX1</code>, <code>CA</code>, <code>AM</code>, <code>M</code></td><td>A ← [dddd]: H0Y pone 0000 en Y, HX1 lleva a X el dato de memoria, la UAL suma (pasa el dato sin cambio) y CA lo copia en A. No toca los flags.</td></tr></table></div>
+<h5>MOV B,cccc · código <code>1001</code> · modo inmediato</h5><p>Carga la constante cccc en B.</p>
+<div class="tw"><table><tr><th>Ejecución</th><th>Posición</th><th>Líneas en 1</th><th>Qué pasa</th></tr><tr><td>único ciclo</td><td><code>1001</code></td><td><code>H0Y</code>, <code>HRIX</code>, <code>CB</code>, <code>M</code></td><td>B ← 0 + cccc: H0Y, HRIX (la constante, que viene en el dato asociado) y CB.</td></tr></table></div>
+<h5>MOV [dddd],A · código <code>1010</code> · modo directo</h5><p>Guarda A en la dirección dddd.</p>
+<div class="tw"><table><tr><th>Ejecución</th><th>Posición</th><th>Líneas en 1</th><th>Qué pasa</th></tr><tr><td>ciclo 1</td><td><code>1010</code></td><td><code>CRDI</code>, <code>H0Y</code>, <code>HRIX</code>, <code>AM</code>, <code>M</code></td><td>RDI ← 0 + dddd (igual que la posición 0010).</td></tr><tr><td>ciclo 2</td><td><code>1011</code></td><td><code>HAX</code>, <code>AM</code>, <code>L/E</code>, <code>HX2</code>, <code>M</code></td><td>[dddd] ← A: HAX lleva A a X, HX2 pasa X al bus de datos y L/E = 1 hace que la memoria escriba en la segunda mitad del ciclo (con Ck = 1).</td></tr></table></div>
+<h5>SUB A,[B] · código <code>1100</code> · modo indexado</h5><p>Resta de A el dato que está en la dirección contenida en B.</p>
+<div class="tw"><table><tr><th>Ejecución</th><th>Posición</th><th>Líneas en 1</th><th>Qué pasa</th></tr><tr><td>ciclo 1</td><td><code>1100</code></td><td><code>CRDI</code>, <code>H0Y</code>, <code>HBX</code>, <code>AM</code>, <code>M</code></td><td>RDI ← 0 + B: H0Y y HBX; el contenido de B es la dirección del dato (modo indexado).</td></tr><tr><td>ciclo 2</td><td><code>1101</code></td><td><code>-/+</code>, <code>HY1</code>, <code>CA</code>, <code>HAX</code>, <code>CRE</code>, <code>AM</code>, <code>M</code></td><td>A ← A − [B]: igual que la posición 0110.</td></tr></table></div>
+<h5>ADD A,B · código <code>1110</code> · modo registro</h5><p>Suma B a A; el resultado queda en A.</p>
+<div class="tw"><table><tr><th>Ejecución</th><th>Posición</th><th>Líneas en 1</th><th>Qué pasa</th></tr><tr><td>único ciclo</td><td><code>1110</code></td><td><code>CA</code>, <code>HAX</code>, <code>CRE</code>, <code>HBY</code>, <code>M</code></td><td>A ← A + B: HAX, HBY, -/+ = 0, CA y CRE.</td></tr></table></div>
+<h5>JNZ dddd · código <code>1111</code> · modo relativo</h5><p>Salto condicional: si el flag Z vale 0 (el último resultado no fue cero) suma dddd al IP.</p>
+<div class="tw"><table><tr><th>Ejecución</th><th>Posición</th><th>Líneas en 1</th><th>Qué pasa</th></tr><tr><td>Z = 1</td><td><code>1111 · Z=1</code></td><td><code>M</code></td><td>Con Z = 1 (el resultado de la última resta fue cero) no hay ninguna H ni C en 1: no salta, el IP ya apunta a la instrucción siguiente.</td></tr><tr><td>Z = 0</td><td><code>1111 · Z=0</code></td><td><code>HIP</code>, <code>CIP</code>, <code>HRIX</code>, <code>M</code></td><td>Con Z = 0 salta: HIP lleva el IP a Y, HRIX lleva el dato asociado a X, la UAL suma, M = 1 hace que el IP copie lo que viene por el bus W y CIP lo copia: IP ← IP + dddd (salto relativo).</td></tr></table></div>
+<div class="box note"><strong>Por qué algunas instrucciones usan dos ciclos</strong>Cuando el dato está en la memoria, el primer ciclo usa el dato asociado (o B) para direccionarla (RDI) y recién en el ciclo siguiente la memoria entrega el dato, que se mueve o se opera. Las instrucciones que solo usan registros o una constante se ejecutan en un ciclo.</div>
+<p class="fuente">Fuente: video 30_Ejecución_de_un_Programa (juego de instrucciones del modelo); contenido de la ROM leído del PNG «Modelo en Blanco cuatro ciclos»; la descripción de cada ciclo se obtiene de las líneas en 1 aplicando las reglas de los videos 31 a 34.</p>
+</article>
+<article class="tema">
+<h4>Simulador del modelo</h4>
+<p>El simulador completa el modelo del PNG hoja por hoja. Cargá un programa (o elegí un ejemplo), recorré los pasos del checklist y mirá cómo se van llenando los registros, las líneas de control, la UAL y la memoria sobre el dibujo.</p>
+<ul>
+<li><b>Paso a paso resuelto</b>: cada paso muestra su explicación y los valores nuevos aparecen resaltados en amarillo sobre el dibujo. Las tres etapas (reloj sin funcionar, Ck=0 y Ck=1) están arriba del texto.</li>
+<li><b>Práctica</b>: vos completás los valores de cada paso (líneas que valen 1, RDA, X, Y, W, flags, maestros, esclavos…) y el simulador los comprueba antes de dejarte avanzar; también podés pedir la respuesta.</li>
+<li><b>Programa editable</b>: abrí «Programa, datos y estado inicial» para cambiar la memoria, el IP, A, B y los flags, agregar instrucciones o cargar un ejemplo de una sola instrucción, y ejecutalo desde el principio.</li>
+<li>El botón <b>Pantalla completa</b> pone el texto del paso a la izquierda y el dibujo a la derecha; con ＋ y － se acerca o aleja el dibujo.</li>
+</ul>
+<div class="simulador" data-tipo="modelo-procesador"><p class="fuente">Simulador interactivo: requiere JavaScript.</p></div>
+<div class="box warn"><strong>Convenciones propias del simulador</strong>El profesor no define cómo calcular los flags en una resta ni qué contiene cada celda de memoria sin cargar. El simulador usa: signo = bit más significativo del resultado; Z = 1 si el resultado es cero; overflow con signo; carry = acarreo en la suma y «pide prestado» (X menor que Y) en la resta; las posiciones de memoria sin cargar valen <code>XXXX</code>.</div>
+<p class="fuente">Fuente: construido sobre el modelo en blanco del PNG, el checklist de la cátedra y los videos 30 a 34.</p>
+</article>
+<article class="tema">
+<h4>Autoevaluación</h4>
+<dl class="defs qa">
+<dt>¿Qué representa una hoja del modelo y en cuántas etapas se completa?</dt>
+<dd>Un ciclo de clock. Se completa en tres etapas: el clock todavía no funciona (situación de inicio), el clock vale cero y el clock vale uno.</dd>
+<dt>¿Qué significan las dos mitades de un registro y qué hay arriba y abajo?</dt>
+<dd>La izquierda es Ck=0 (antes del clock y con el clock en cero) y la derecha es Ck=1. En cada mitad, arriba está el maestro y abajo el esclavo. Son los mismos cuatro flip-flops fotografiados en dos instantes.</dd>
+<dt>¿Dónde guarda su contenido un registro?</dt>
+<dd>En el esclavo: es lo que está disponible en la salida.</dd>
+<dt>¿Qué hacen maestro y esclavo con Ck=0 y con Ck=1 cuando la línea de control del registro vale 1? ¿Y cuando vale 0?</dt>
+<dd>Con 1: Ck=0, el maestro copia y el esclavo retiene; Ck=1, el maestro retiene y el esclavo copia al maestro. Con 0 el registro no cambia: el esclavo retiene siempre y el maestro sigue copiando su entrada.</dd>
+<dt>¿Por qué el RL es distinto del resto de los registros?</dt>
+<dd>Porque recibe el clock siempre y con polaridad invertida: copia con Ck=1 y su esclavo copia a su maestro cuando el clock cae a 0. Por eso cambia al comenzar cada hoja.</dd>
+<dt>¿Con qué valor arranca el RL y con qué valor se anotan los demás registros?</dt>
+<dd>El RL arranca en <code>0000</code> (primer ciclo de la fase de pedido). Los registros que no están determinados se anotan <code>XXXX</code>; el IP debe apuntar a la primera instrucción.</dd>
+<dt>¿En qué orden se analizan las líneas de control?</dt>
+<dd>Primero las H (qué llega a la UAL y cómo sale), luego las C (dónde entra), después la memoria (AM y L/E) y por último los multiplexores (M y E).</dd>
+<dt>¿Cuándo vale 1 la línea E y qué cambia?</dt>
+<dd>Solo en la posición <code>0001</code> de la ROM (segundo ciclo de la fase de pedido): el RL copia el código de operación del RI en vez del «RL siguiente» de la ROM.</dd>
+<dt>¿Qué hace la línea AM?</dt>
+<dd>Con 1 la memoria direcciona una sola posición y con 0 direcciona dos (la instrucción completa, en la fase de pedido).</dd>
+<dt>¿Cuándo se escribe en la memoria?</dt>
+<dd>Cuando la ROM trae L/E en 1: la memoria sigue leyendo durante la primera mitad del ciclo y pasa a escribir en la segunda mitad (Ck=1).</dd>
+<dt>Si ninguna línea H vale 1, ¿qué entra a la UAL y qué sale?</dt>
+<dd>No se sabe qué entra (<code>XXXX</code>) y por lo tanto tampoco qué sale ni cuáles son los flags.</dd>
+<dt>¿Por qué RDA queda en XXXX cuando AM cambia de un ciclo al siguiente?</dt>
+<dd>Porque al cambiar la forma de acceder a la memoria hay un transitorio y no se sabe todavía qué entrega. Si AM no cambia, la memoria que quedó direccionada en el ciclo anterior ya entrega su dato.</dd>
+<dt>¿Por qué MOV A,[dddd] necesita dos ciclos de ejecución?</dt>
+<dd>En el primero se usa el dato asociado para direccionar la memoria (RDI); en el segundo la memoria entrega el dato y se mueve a A.</dd>
+<dt>¿Cómo salta JNZ y cuándo?</dt>
+<dd>Es un salto relativo: suma el dato asociado al IP, y solo si el flag Z vale 0 (el último resultado no fue cero). Con Z = 1 no pasa nada y se sigue con la instrucción siguiente.</dd>
+</dl>
+<p class="fuente">Fuente: videos 30 a 34 y checklist de la cátedra.</p>
+</article>
+</section>

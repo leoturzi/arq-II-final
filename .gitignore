@@ -1,0 +1,19 @@
+# Material de clase y pipeline de transcripción (solo local)
+videos/
+audios/
+transcripciones/
+corregidas/
+fotogramas/
+finales/
+*.pdf
+*.png
+*.md
+Makefile
+registro.json
+comentarios*.json
+__pycache__/
+*.pyc
+*:Zone.Identifier
+# Generado por el build de Vercel
+publicar/
+.vercel
