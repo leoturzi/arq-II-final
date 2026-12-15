@@ -18,3 +18,4 @@ __pycache__/
 publicar/
 .vercel
 .env*
+!resumenes/assets/*.png

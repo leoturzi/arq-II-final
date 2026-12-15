@@ -1,9 +1,17 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p publicar/modelo-procesador && cp resumenes/resumen.html publicar/index.html && cp resumenes/modelo-procesador/modelo-procesador.html publicar/modelo-procesador/",
+  "buildCommand": "node scripts/preparar-publicacion.mjs",
   "outputDirectory": "publicar",
   "cleanUrls": true,
   "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }
