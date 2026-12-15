@@ -1,4 +1,4 @@
-/* Aviso de bienvenida (solo la primera visita): invita a seguir al autor en GitHub y a darle una estrella al repo.
+/* Aviso de bienvenida (primera visita y luego cada 7 días): invita a seguir al autor en GitHub y a darle una estrella al repo.
  * GitHub no permite dar estrellas sin entrar a github.com con sesión iniciada, así que el aviso muestra una
  * estrella animada (vacía → llena) y un botón que abre el repo. No aparece en local (localhost / file). */
 (function () {
@@ -10,8 +10,13 @@
   var REPO = 'https://github.com/leoturzi/arq-II-final';
   var PERFIL = 'https://github.com/leoturzi';
   var CLAVE = 'resumen-aviso-github';
+  var CADA_DIAS = 7;
 
-  try { if (localStorage.getItem(CLAVE)) return; } catch (e) {}
+  // Guarda la fecha de la última vez que se mostró; vuelve a aparecer pasados CADA_DIAS días.
+  try {
+    var ultima = parseInt(localStorage.getItem(CLAVE), 10) || 0;
+    if (Date.now() - ultima < CADA_DIAS * 24 * 60 * 60 * 1000) return;
+  } catch (e) {}
   if (window.__avisoGithub) return;
   window.__avisoGithub = true;
 
@@ -37,7 +42,7 @@
   document.head.appendChild(css);
 
   function mostrar() {
-    try { localStorage.setItem(CLAVE, '1'); } catch (e) {}
+    try { localStorage.setItem(CLAVE, String(Date.now())); } catch (e) {}
 
     var fondo = document.createElement('div');
     fondo.className = 'gh-fondo';
