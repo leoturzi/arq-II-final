@@ -17,3 +17,4 @@ __pycache__/
 # Generado por el build de Vercel
 publicar/
 .vercel
+.env*
