@@ -18,8 +18,8 @@ const paginas = [
     origen: 'resumenes/modelo-procesador/modelo-procesador.html',
     destino: 'publicar/modelo-procesador/modelo-procesador.html',
     url: '/modelo-procesador',
-    titulo: 'Modelo de procesador · Arquitectura de Computadoras II',
-    descripcion: `Modelo del procesador paso a paso, con simulador interactivo. Parte del resumen de Arquitectura de Computadoras II, por ${AUTOR}.`,
+    titulo: 'Modelo de procesador: ejecución de un programa ciclo a ciclo',
+    descripcion: `Cómo ejecuta un programa el procesador, ciclo a ciclo. Parte del resumen de Arquitectura de Computadoras II, por ${AUTOR}.`,
   },
 ];
 
